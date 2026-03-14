@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iStore | Premium Apple Products</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#f5f5f7;--white:#fff;--blue:#2563eb;--blue-light:#dbeafe;
+  --text:#1d1d1f;--gray:#6b7280;--border:#e5e7eb;--dark:#111827;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);}
+
+/* NAV */
+nav{background:rgba(255,255,255,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:56px;position:sticky;top:0;z-index:200;}
+.nav-logo{display:flex;align-items:center;gap:8px;font-size:1.1rem;font-weight:700;font-family:'DM Sans',sans-serif;letter-spacing:-0.3px;}
+.nav-links{display:flex;gap:2.5rem;list-style:none;position:absolute;left:50%;transform:translateX(-50%);}
+.nav-links a{text-decoration:none;color:var(--text);font-size:0.9rem;font-weight:500;position:relative;font-family:'DM Sans',sans-serif;}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:2px;background:var(--blue);transition:width 0.3s;}
+.nav-links a:hover{color:var(--blue);}
+.nav-links a:hover::after{width:100%;}
+.nav-user{display:flex;align-items:center;gap:0.5rem;}
+.nav-user-btn{background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:0.4rem;padding:6px 12px;border-radius:100px;transition:0.2s;font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:500;color:var(--gray);}
+.nav-user-btn:hover{background:var(--blue-light);color:var(--blue);}
+.profile-badge{display:none;position:relative;align-items:center;gap:0.45rem;padding:4px 10px;border-radius:999px;background:rgba(37,99,235,0.05);border:1px solid rgba(37,99,235,0.18);cursor:pointer;transition:background 0.2s,box-shadow 0.2s,transform 0.15s;}
+.profile-badge:hover{background:rgba(37,99,235,0.12);box-shadow:0 6px 18px rgba(37,99,235,0.25);transform:translateY(-1px);}
+.profile-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;display:flex;align-items:center;justify-content:center;font-size:0.9rem;font-weight:700;font-family:'DM Sans',sans-serif;box-shadow:0 0 0 2px #e5edff;}
+.profile-name{font-size:0.8rem;font-weight:600;color:var(--text);max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'DM Sans',sans-serif;}
+.profile-chevron{font-size:0.7rem;color:var(--gray);}
+.cart-btn{position:relative;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;transition:0.2s;color:var(--text);}
+.cart-btn:hover{background:var(--blue-light);color:var(--blue);}
+.cart-count{position:absolute;top:-4px;right:-4px;background:var(--blue);color:#fff;font-size:0.65rem;font-weight:700;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'DM Sans',sans-serif;display:none;}
+.cart-count.show{display:flex;}
+.mobile-menu-btn{display:none;background:none;border:none;cursor:pointer;padding:8px;}
+.mobile-menu-btn span{display:block;width:22px;height:2px;background:var(--text);margin:4px 0;transition:0.3s;}
+.mobile-menu-overlay{position:fixed;top:56px;left:0;width:100%;height:0;background:var(--white);overflow:hidden;transition:height 0.3s ease;z-index:150;box-shadow:0 4px 12px rgba(0,0,0,0.1);}
+.mobile-menu-overlay.active{height:auto;}
+.mobile-menu-links{list-style:none;padding:1rem;}
+.mobile-menu-links li{margin-bottom:1rem;}
+.mobile-menu-links a{text-decoration:none;color:var(--text);font-size:1.1rem;font-weight:500;display:block;padding:0.5rem 0;font-family:'DM Sans',sans-serif;}
+.mobile-menu-links a:hover{color:var(--blue);}
+.mobile-menu-user{display:flex;align-items:center;gap:0.5rem;padding:0.5rem 0;border-top:1px solid var(--border);margin-top:1rem;color:var(--text);font-size:1rem;font-weight:500;cursor:pointer;}
+
+/* ===== AUTH MODAL ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);backdrop-filter:blur(8px);z-index:1000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.25s ease;}
+.modal-overlay.active{opacity:1;pointer-events:all;}
+.modal-box{background:#fff;border-radius:18px;width:100%;max-width:320px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.35);transform:scale(0.85) translateY(30px);opacity:0;transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1),opacity 0.25s ease;margin:1rem;}
+.modal-overlay.active .modal-box{transform:scale(1) translateY(0);opacity:1;}
+@keyframes modalShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.modal-box.shake{animation:modalShake 0.4s ease;}
+@keyframes modalBounce{0%{transform:scale(0.7) translateY(-60px);opacity:0}60%{transform:scale(1.04) translateY(4px);opacity:1}80%{transform:scale(0.98) translateY(-2px)}100%{transform:scale(1) translateY(0)}}
+.modal-overlay.active .modal-box{animation:modalBounce 0.45s cubic-bezier(0.34,1.56,0.64,1) forwards;}
+.modal-header{background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);padding:0.7rem 1.2rem 0.6rem;text-align:center;position:relative;z-index:2;overflow:hidden;}
+.modal-header::before{content:'';position:absolute;top:-30px;left:-30px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,0.1);}
+.modal-header::after{content:'';position:absolute;bottom:-20px;right:-20px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.08);}
+.modal-apple-icon{font-size:1.1rem;margin-bottom:0.1rem;position:relative;z-index:1;animation:iconPop 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.2s both;}
+@keyframes iconPop{from{transform:scale(0) rotate(-20deg)}to{transform:scale(1) rotate(0)}}
+.modal-header h2{color:#fff;font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;position:relative;z-index:1;margin:0;}
+.modal-header p{color:rgba(255,255,255,0.8);font-size:0.75rem;font-family:'DM Sans',sans-serif;position:relative;z-index:1;margin-top:0.1rem;}
+.modal-close{position:absolute;top:0.6rem;right:0.6rem;z-index:10;background:rgba(255,255,255,0.2);border:none;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;transition:0.2s;}
+.modal-close:hover{background:rgba(255,255,255,0.35);transform:rotate(90deg);}
+.modal-body{padding:0.8rem 1.1rem 1rem;}
+.modal-tabs{display:flex;gap:0;background:var(--bg);border-radius:8px;padding:2px;margin-bottom:0.8rem;}
+.modal-tab{flex:1;padding:0.35rem;border:none;background:transparent;font-size:0.8rem;font-weight:600;border-radius:6px;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--gray);transition:0.2s;}
+.modal-tab.active{background:#fff;color:var(--blue);box-shadow:0 1px 6px rgba(0,0,0,0.1);}
+.modal-form{display:none;}
+.modal-form.active{display:block;animation:formSlideIn 0.28s ease;}
+@keyframes formSlideIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.modal-input-group{margin-bottom:0.45rem;}
+.modal-input-group label{display:block;font-size:0.73rem;font-weight:600;margin-bottom:0.2rem;font-family:'DM Sans',sans-serif;color:var(--text);}
+.modal-input-wrap{display:flex;align-items:center;gap:0.5rem;background:var(--bg);border:1.5px solid var(--border);border-radius:8px;padding:0.45rem 0.8rem;transition:0.2s;}
+.modal-input-wrap:focus-within{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,0.1);}
+.modal-input-wrap svg{flex-shrink:0;color:var(--gray);}
+.modal-input-wrap input{border:none;background:transparent;outline:none;font-size:0.82rem;font-family:'DM Sans',sans-serif;width:100%;color:var(--text);}
+.modal-input-wrap input::placeholder{color:#9ca3af;}
+.modal-eye-btn{background:none;border:none;cursor:pointer;color:var(--gray);padding:0;display:flex;transition:color 0.2s;}
+.modal-eye-btn:hover{color:var(--blue);}
+.modal-forgot{text-align:right;margin-top:-0.2rem;margin-bottom:0.6rem;}
+.modal-forgot a{font-size:0.73rem;color:var(--blue);text-decoration:none;font-family:'DM Sans',sans-serif;}
+.modal-submit{width:100%;background:var(--blue);color:#fff;border:none;padding:0.55rem;border-radius:100px;font-size:0.85rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:0.5rem;transition:all 0.25s;}
+.modal-submit:hover{background:#1d4ed8;transform:scale(1.02);box-shadow:0 6px 20px rgba(37,99,235,0.35);}
+.modal-divider{display:flex;align-items:center;gap:0.8rem;margin:0.5rem 0;}
+.modal-divider::before,.modal-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+.modal-divider span{font-size:0.72rem;color:var(--gray);font-family:'DM Sans',sans-serif;white-space:nowrap;}
+.modal-social{display:flex;gap:0.5rem;}
+.modal-social-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:0.4rem;padding:0.45rem;border:1.5px solid var(--border);border-radius:8px;background:#fff;cursor:pointer;font-size:0.78rem;font-weight:600;font-family:'DM Sans',sans-serif;color:var(--text);transition:0.2s;}
+.modal-social-btn:hover{border-color:var(--blue);background:var(--blue-light);}
+.modal-switch{text-align:center;font-size:0.75rem;font-family:'DM Sans',sans-serif;color:var(--gray);margin-top:0.4rem;}
+.modal-switch a{color:var(--blue);font-weight:700;text-decoration:none;cursor:pointer;}
+
+/* ===== INLINE AUTH ERROR (shown inside modal, NOT a separate popup) ===== */
+.auth-error-inline{
+  display:none;
+  background:#fff1f1;
+  border:1.5px solid #fca5a5;
+  border-radius:10px;
+  padding:0.5rem 0.8rem;
+  margin-bottom:0.6rem;
+  font-size:0.78rem;
+  font-family:'DM Sans',sans-serif;
+  color:#dc2626;
+  font-weight:600;
+  display:none;
+  align-items:center;
+  gap:0.4rem;
+}
+.auth-error-inline.show{display:flex;}
+
+/* HERO */
+.hero{background:var(--white);position:relative;overflow:hidden;padding-bottom:2rem;}
+.slide{display:none;animation:slideFadeIn 0.55s cubic-bezier(0.4,0,0.2,1);}
+.slide.active{display:flex;align-items:center;}
+@keyframes slideFadeIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+.slide-text{flex:0 0 45%;padding:4.5rem 0 4.5rem 8%;display:flex;flex-direction:column;align-items:flex-start;}
+.slide-eyebrow{font-family:'DM Sans',sans-serif;font-size:0.72rem;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--blue);margin-bottom:0.8rem;display:flex;align-items:center;gap:0.5rem;}
+.slide-eyebrow::before{content:'';display:inline-block;width:24px;height:2px;background:var(--blue);border-radius:2px;}
+.slide-text h1{font-family:'Playfair Display',serif;font-size:3.4rem;font-weight:800;letter-spacing:-1px;line-height:1.08;margin-bottom:0.8rem;color:var(--text);}
+.slide-text p{font-family:'DM Sans',sans-serif;color:var(--gray);font-size:1rem;line-height:1.7;margin-bottom:1.8rem;max-width:340px;font-weight:400;}
+.slide-cats{display:flex;flex-wrap:wrap;gap:0.8rem;margin-bottom:1.8rem;}
+.slide-cat-btn{width:45px;height:45px;border-radius:50%;font-size:0.7rem;font-weight:600;border:2px solid var(--border);background:var(--white);color:var(--text);cursor:pointer;transition:all 0.3s ease;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;padding:0.3rem;box-shadow:0 2px 8px rgba(0,0,0,0.05);}
+.slide-cat-btn:hover{background:var(--blue);border-color:var(--blue);color:white;transform:translateY(-3px) scale(1.05);box-shadow:0 10px 20px rgba(37,99,235,0.3);}
+.slide-cat-btn.active{background:var(--blue);border-color:var(--blue);color:white;}
+.btn-shop{background:var(--blue);color:white;border:none;padding:0.75rem 2rem;border-radius:980px;font-size:0.92rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;transition:0.2s;font-family:'DM Sans',sans-serif;letter-spacing:0.2px;}
+.btn-shop:hover{background:#1d4ed8;transform:scale(1.03);}
+.slide-img-col{flex:1;display:flex;align-items:center;justify-content:center;padding:3rem 6% 3rem 2%;min-height:420px;}
+.slide-img-col img{max-height:320px;max-width:100%;object-fit:contain;filter:drop-shadow(0 30px 60px rgba(0,0,0,0.2));animation:floatImg 4s ease-in-out infinite;}
+@keyframes floatImg{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.slide-nav{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:0.5rem;z-index:10;}
+.slide-dot{width:8px;height:8px;border-radius:50%;background:var(--border);cursor:pointer;transition:all 0.3s;}
+.slide-dot.active{background:var(--blue);width:24px;border-radius:4px;}
+.slide-arrow{position:absolute;top:50%;transform:translateY(-50%);background:white;border:1px solid var(--border);border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:10;transition:0.2s;box-shadow:0 2px 8px rgba(0,0,0,0.08);color:var(--gray);}
+.slide-arrow:hover{background:var(--blue);border-color:var(--blue);color:white;}
+.slide-prev{left:1.5%;}.slide-next{right:1.5%;}
+.ticker-wrap{background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;padding:0.75rem 0;}
+.ticker-track{display:flex;gap:3rem;animation:ticker 25s linear infinite;width:max-content;}
+.ticker-wrap:hover .ticker-track{animation-play-state:paused;}
+.ticker-track span{font-size:0.85rem;color:var(--gray);white-space:nowrap;font-family:'DM Sans',sans-serif;padding:0.3rem 1rem;border-radius:100px;background:var(--bg);border:1px solid var(--border);transition:all 0.3s ease;cursor:pointer;}
+.ticker-track span:hover{background:var(--blue);color:white;border-color:var(--blue);transform:scale(1.05);}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.promo-section{padding:3rem 5%;max-width:1300px;margin:0 auto;}
+.promo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.promo-card{border-radius:24px;padding:2rem;color:white;position:relative;overflow:hidden;cursor:pointer;transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);animation:floatCard 4s ease-in-out infinite;box-shadow:0 20px 40px rgba(0,0,0,0.15);}
+.promo-card:nth-child(1){animation-delay:0s;}.promo-card:nth-child(2){animation-delay:0.5s;}.promo-card:nth-child(3){animation-delay:1s;}
+@keyframes floatCard{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.promo-card:hover{transform:translateY(-12px) scale(1.03);box-shadow:0 30px 60px rgba(0,0,0,0.25);animation-play-state:paused;}
+.promo-card::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);transition:left 0.7s ease;}
+.promo-card:hover::before{left:100%;}
+.promo-card.flash{background:linear-gradient(135deg,#2563eb,#1d4ed8);}
+.promo-card.student{background:linear-gradient(135deg,#0ea5e9,#0284c7);}
+.promo-card.bundle{background:linear-gradient(135deg,#ea580c,#dc2626);}
+.promo-tag{position:absolute;top:1.2rem;right:1.2rem;background:rgba(255,255,255,0.25);backdrop-filter:blur(8px);font-size:0.7rem;font-weight:600;padding:0.3rem 1rem;border-radius:100px;border:1px solid rgba(255,255,255,0.3);}
+.promo-card h3{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;margin-bottom:0.5rem;position:relative;}
+.promo-card p{font-size:0.9rem;opacity:0.9;margin-bottom:1.5rem;line-height:1.5;}
+.promo-link{font-size:0.9rem;font-weight:600;color:white;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;padding:0.5rem 1.2rem;background:rgba(255,255,255,0.2);border-radius:100px;border:1px solid rgba(255,255,255,0.3);transition:all 0.3s;}
+.promo-link:hover{background:white;color:var(--blue);gap:0.8rem;}
+.featured-label{text-align:center;color:var(--blue);font-size:0.8rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:0.5rem;display:flex;align-items:center;justify-content:center;gap:0.5rem;font-family:'DM Sans',sans-serif;}
+.section-title{text-align:center;font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;margin-bottom:0.5rem;letter-spacing:-0.5px;}
+.section-sub{text-align:center;color:var(--gray);margin-bottom:2.5rem;font-size:0.95rem;font-family:'DM Sans',sans-serif;}
+.products-section{padding:1rem 5% 3rem;max-width:1300px;margin:0 auto;}
+.inventory-section{padding:1rem 5% 4rem;max-width:1300px;margin:0 auto;}
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;}
+.product-card{background:var(--white);border-radius:20px;overflow:hidden;border:2px solid transparent;transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);cursor:pointer;position:relative;}
+.product-card:hover{border-color:var(--blue);transform:translateY(-8px) scale(1.02);box-shadow:0 24px 48px rgba(37,99,235,0.18);}
+.product-card.expanded{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,0.15);transform:none;}
+.badge{position:absolute;top:1rem;left:1rem;z-index:5;padding:0.25rem 0.9rem;border-radius:100px;font-size:0.72rem;font-weight:600;color:white;font-family:'DM Sans',sans-serif;}
+.badge-new{background:var(--blue);}.badge-popular{background:var(--dark);}
+.badge-hot{background:#ef4444;}.badge-latest{background:#7c3aed;}
+.badge-value{background:#16a34a;}.badge-pro{background:#ea580c;}
+.product-img-wrap{background:var(--bg);display:flex;align-items:center;justify-content:center;padding:2rem;height:200px;}
+.product-img-wrap img{max-height:150px;max-width:100%;object-fit:contain;transition:transform 0.4s;}
+.product-card:hover .product-img-wrap img{transform:scale(1.06);}
+.product-info{padding:1.2rem;border-top:1px solid var(--border);}
+.product-info h3{font-size:0.95rem;font-weight:600;margin-bottom:0.3rem;font-family:'DM Sans',sans-serif;}
+.product-price{color:var(--blue);font-weight:700;font-size:1rem;margin-bottom:0.9rem;font-family:'DM Sans',sans-serif;}
+.product-actions{display:flex;gap:0.4rem;}
+.btn-view{flex:1;padding:0.5rem 0.3rem;border-radius:100px;background:var(--blue-light);color:var(--blue);border:none;font-size:0.72rem;font-weight:600;cursor:pointer;transition:0.2s;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:0.25rem;}
+.btn-view:hover{background:#bfdbfe;}
+.btn-cart{flex:1;padding:0.5rem 0.3rem;border-radius:100px;background:#f0fdf4;color:#16a34a;border:1.5px solid #bbf7d0;font-size:0.72rem;font-weight:600;cursor:pointer;transition:0.2s;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:0.25rem;}
+.btn-cart:hover{background:#dcfce7;border-color:#86efac;}
+.btn-cart.added{background:#16a34a;color:#fff;border-color:#16a34a;}
+.btn-buy{flex:1;padding:0.5rem 0.3rem;border-radius:100px;background:var(--dark);color:white;border:none;font-size:0.72rem;font-weight:600;cursor:pointer;transition:0.2s;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:0.25rem;}
+.btn-buy:hover{background:var(--blue);}
+.product-detail-panel{display:none;grid-column:1/-1;background:var(--white);border-radius:20px;border:2px solid var(--blue);box-shadow:0 20px 60px rgba(37,99,235,0.12);overflow:hidden;animation:panelOpen 0.35s cubic-bezier(0.34,1.56,0.64,1);}
+.product-detail-panel.show{display:grid;grid-template-columns:260px 1fr;}
+@keyframes panelOpen{from{opacity:0;transform:translateY(-8px) scale(0.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.panel-img-side{background:var(--bg);display:flex;align-items:center;justify-content:center;padding:2rem;min-height:260px;}
+.panel-img-side img{max-height:180px;max-width:210px;object-fit:contain;filter:drop-shadow(0 12px 30px rgba(0,0,0,0.15));animation:floatImg 4s ease-in-out infinite;}
+.panel-info-side{padding:1.8rem;}
+.panel-badge{display:inline-block;padding:0.2rem 0.8rem;border-radius:100px;font-size:0.7rem;font-weight:700;color:white;margin-bottom:0.7rem;font-family:'DM Sans',sans-serif;}
+.panel-name{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;margin-bottom:0.2rem;letter-spacing:-0.3px;}
+.panel-price{color:var(--blue);font-size:1.5rem;font-weight:700;margin-bottom:0.8rem;font-family:'DM Sans',sans-serif;}
+.panel-desc{color:var(--gray);font-size:0.85rem;line-height:1.65;margin-bottom:1rem;font-family:'DM Sans',sans-serif;}
+.panel-specs{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-bottom:1.1rem;}
+.spec-item{background:var(--bg);border-radius:10px;padding:0.55rem 0.8rem;}
+.spec-label{font-size:0.68rem;color:var(--gray);font-weight:500;text-transform:uppercase;letter-spacing:0.5px;font-family:'DM Sans',sans-serif;}
+.spec-value{font-size:0.82rem;font-weight:600;margin-top:0.1rem;font-family:'DM Sans',sans-serif;}
+.panel-colors{margin-bottom:1.1rem;}
+.panel-colors h4{font-size:0.75rem;font-weight:600;color:var(--gray);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.5rem;font-family:'DM Sans',sans-serif;}
+.color-dots{display:flex;gap:0.5rem;}
+.color-dot{width:22px;height:22px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:0.2s;box-shadow:0 0 0 1px rgba(0,0,0,0.12);}
+.color-dot:hover,.color-dot.active{border-color:var(--blue);transform:scale(1.18);}
+.panel-btns{display:flex;gap:0.7rem;}
+.panel-btn-cart{flex:1;padding:0.7rem 1.4rem;background:#f0fdf4;color:#16a34a;border:1.5px solid #bbf7d0;border-radius:100px;font-size:0.88rem;font-weight:600;cursor:pointer;transition:0.2s;font-family:'DM Sans',sans-serif;}
+.panel-btn-cart:hover{background:#dcfce7;}
+.panel-btn-buy{flex:1;padding:0.7rem 1.4rem;background:var(--blue);color:white;border:none;border-radius:100px;font-size:0.88rem;font-weight:600;cursor:pointer;transition:0.2s;font-family:'DM Sans',sans-serif;}
+.panel-btn-buy:hover{background:#1d4ed8;transform:scale(1.02);}
+.panel-btn-close{flex:0 0 42px;height:42px;background:var(--bg);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:0.2s;color:var(--gray);}
+.panel-btn-close:hover{background:#fee2e2;border-color:#f87171;color:#ef4444;}
+.cart-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);backdrop-filter:blur(8px);z-index:800;display:none;align-items:flex-start;justify-content:flex-end;}
+.cart-modal-overlay.active{display:flex;}
+.cart-panel{background:#fff;width:100%;max-width:400px;height:100vh;overflow-y:auto;box-shadow:-20px 0 60px rgba(0,0,0,0.2);display:flex;flex-direction:column;animation:slideInRight 0.3s ease;}
+@keyframes slideInRight{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.cart-header{background:linear-gradient(135deg,#2563eb,#1d4ed8);padding:1.2rem 1.5rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2;}
+.cart-header h3{color:#fff;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;}
+.cart-header-right{display:flex;align-items:center;gap:0.7rem;}
+.cart-close-btn{background:rgba(255,255,255,0.2);border:none;border-radius:50%;width:28px;height:28px;cursor:pointer;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1rem;}
+.cart-clear-btn{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:100px;padding:0.25rem 0.8rem;cursor:pointer;color:#fff;font-size:0.75rem;font-weight:600;font-family:'DM Sans',sans-serif;}
+.cart-body{flex:1;padding:1.2rem;overflow-y:auto;}
+.cart-empty{text-align:center;padding:3rem 1rem;color:var(--gray);}
+.cart-empty-icon{font-size:3rem;margin-bottom:1rem;}
+.cart-item{display:flex;align-items:center;gap:0.8rem;padding:0.9rem;background:var(--bg);border-radius:14px;margin-bottom:0.7rem;border:1px solid var(--border);}
+.cart-item-img{width:56px;height:56px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--border);}
+.cart-item-img img{max-width:44px;max-height:44px;object-fit:contain;}
+.cart-item-info{flex:1;min-width:0;}
+.cart-item-name{font-size:0.85rem;font-weight:600;font-family:'DM Sans',sans-serif;margin-bottom:0.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cart-item-price{font-size:0.82rem;color:var(--blue);font-weight:700;font-family:'DM Sans',sans-serif;}
+.cart-item-qty{display:flex;align-items:center;gap:0.4rem;}
+.qty-btn{width:24px;height:24px;border-radius:50%;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:0.85rem;font-weight:700;display:flex;align-items:center;justify-content:center;transition:0.2s;}
+.qty-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
+.qty-num{font-size:0.85rem;font-weight:600;min-width:20px;text-align:center;font-family:'DM Sans',sans-serif;}
+.cart-item-remove{background:none;border:none;cursor:pointer;color:#ef4444;padding:4px;border-radius:6px;transition:0.2s;font-size:0.85rem;}
+.cart-item-remove:hover{background:#fee2e2;}
+.cart-footer{padding:1.2rem;border-top:1px solid var(--border);background:#fff;position:sticky;bottom:0;}
+.cart-total-row{display:flex;justify-content:space-between;margin-bottom:0.4rem;font-family:'DM Sans',sans-serif;font-size:0.85rem;}
+.cart-total-row.total{font-weight:700;font-size:1rem;color:var(--blue);}
+.cart-checkout-btn{width:100%;background:var(--blue);color:#fff;border:none;padding:0.8rem;border-radius:100px;font-size:0.95rem;font-weight:700;cursor:pointer;margin-top:0.8rem;font-family:'DM Sans',sans-serif;transition:0.2s;display:flex;align-items:center;justify-content:center;gap:0.5rem;}
+.cart-checkout-btn:hover{background:#1d4ed8;transform:scale(1.02);}
+.features-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:2rem 0;}
+.feature-item{display:flex;align-items:center;gap:0.8rem;padding:1rem;background:var(--white);border-radius:14px;border:1px solid var(--border);}
+.feature-item h4{font-size:0.9rem;font-weight:600;font-family:'DM Sans',sans-serif;}
+.feature-item p{font-size:0.75rem;color:var(--gray);font-family:'DM Sans',sans-serif;}
+.inv-category{margin-bottom:1rem;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--white);box-shadow:0 2px 8px rgba(0,0,0,0.02);}
+.inv-category-header{padding:1rem 1.5rem;background:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:all 0.3s;border-bottom:1px solid transparent;}
+.inv-category-header:hover{background:var(--bg);}
+.inv-category-left{display:flex;align-items:center;gap:1rem;}
+.inv-category-icon{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--blue-light);color:var(--blue);font-size:1rem;}
+.inv-category-title{font-family:'DM Sans',sans-serif;font-size:1.1rem;font-weight:600;color:var(--text);}
+.inv-category-count{background:var(--bg);color:var(--gray);font-size:0.8rem;font-weight:500;padding:0.25rem 1rem;border-radius:100px;}
+.inv-category-arrow{color:var(--gray);transition:transform 0.3s;font-size:1rem;}
+.inv-category-arrow.rotate{transform:rotate(180deg);}
+.inv-category-content{display:none;padding:1.5rem;background:var(--white);border-top:1px solid var(--border);}
+.inv-category-content.show{display:block;}
+.inv-category-content .product-grid{grid-template-columns:repeat(4,1fr);gap:1rem;}
+.why-section{background:var(--white);padding:4rem 5%;}
+.why-inner{max-width:1100px;margin:0 auto;}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem;}
+.why-card{padding:1.5rem;border-radius:16px;border:1px solid var(--border);transition:all 0.3s ease;cursor:pointer;background:var(--white);}
+.why-card:hover{transform:translateY(-4px);box-shadow:0 15px 35px rgba(37,99,235,0.15);border-color:var(--blue-light);}
+.why-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--blue-light);color:var(--blue);transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);margin-bottom:0.8rem;}
+.why-card:hover .why-icon{background:var(--blue);color:white;transform:scale(1.1) rotate(5deg);box-shadow:0 10px 25px rgba(37,99,235,0.4);}
+.why-text h4{font-size:1rem;font-weight:600;margin-bottom:0.3rem;font-family:'DM Sans',sans-serif;}
+.why-text p{font-size:0.85rem;color:var(--gray);font-family:'DM Sans',sans-serif;}
+.reviews-section{background:var(--white);padding:4rem 5%;}
+.reviews-inner{max-width:1200px;margin:0 auto;}
+.reviews-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:2.5rem;}
+.review-card{padding:1.5rem;border:1px solid var(--border);border-radius:16px;transition:all 0.3s ease;background:var(--white);}
+.review-card:hover{border-color:var(--blue);transform:translateY(-5px);box-shadow:0 12px 30px rgba(37,99,235,0.12);}
+.stars{color:#f59e0b;font-size:0.85rem;margin-bottom:0.8rem;}
+.review-text{font-size:0.85rem;color:var(--gray);line-height:1.6;margin-bottom:1rem;font-family:'DM Sans',sans-serif;}
+.reviewer{display:flex;align-items:center;gap:0.7rem;}
+.reviewer-avatar{width:36px;height:36px;border-radius:50%;background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:700;flex-shrink:0;font-family:'DM Sans',sans-serif;}
+.reviewer-name{font-size:0.85rem;font-weight:600;font-family:'DM Sans',sans-serif;}
+.reviewer-product{font-size:0.75rem;color:var(--gray);font-family:'DM Sans',sans-serif;}
+.order-section{padding:4rem 5%;background:var(--bg);}
+.order-inner{max-width:820px;margin:0 auto;background:var(--white);border-radius:24px;padding:2.5rem;border:1px solid var(--border);}
+.order-badge-tag{display:inline-block;background:var(--bg);border:1px solid var(--border);padding:0.3rem 1rem;border-radius:100px;font-size:0.78rem;font-weight:500;margin-bottom:1rem;font-family:'DM Sans',sans-serif;}
+.order-inner h2{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;margin-bottom:0.3rem;letter-spacing:-0.3px;}
+.order-inner>p{color:var(--gray);margin-bottom:1.5rem;font-family:'DM Sans',sans-serif;}
+.benefits{display:flex;gap:2rem;margin-bottom:2rem;}
+.benefits span{font-size:0.87rem;font-family:'DM Sans',sans-serif;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.form-group{margin-bottom:1rem;}
+.form-group label{display:block;font-size:0.83rem;font-weight:500;margin-bottom:0.4rem;font-family:'DM Sans',sans-serif;}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:0.7rem 1rem;border:1.5px solid var(--border);border-radius:10px;font-size:0.9rem;outline:none;transition:0.2s;font-family:'DM Sans',sans-serif;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,0.12);}
+.phone-wrap{display:flex;border:1.5px solid var(--border);border-radius:10px;overflow:hidden;}
+.phone-wrap:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,0.12);}
+.country-code{background:var(--bg);padding:0.7rem 1rem;border-right:1.5px solid var(--border);font-weight:600;font-size:0.9rem;flex-shrink:0;font-family:'DM Sans',sans-serif;}
+.phone-wrap input{flex:1;border:none;border-radius:0;padding:0.7rem 1rem;outline:none;font-family:'DM Sans',sans-serif;}
+.payment-title{font-size:0.85rem;font-weight:600;margin-bottom:0.8rem;font-family:'DM Sans',sans-serif;}
+.payment-options{display:flex;gap:0.8rem;margin-bottom:1.2rem;}
+.pay-option{flex:1;}
+.pay-option input{display:none;}
+.pay-option label{display:flex;flex-direction:column;align-items:center;gap:0.4rem;padding:1rem 0.5rem;background:var(--bg);border:2px solid var(--border);border-radius:12px;font-size:0.82rem;font-weight:500;cursor:pointer;transition:all 0.25s ease;font-family:'DM Sans',sans-serif;}
+.pay-option label i{font-size:1.3rem;color:var(--gray);margin-bottom:0.2rem;}
+.pay-option input:checked+label{border-color:var(--blue);background:var(--blue-light);color:var(--blue);}
+.pay-option input:checked+label i{color:var(--blue);}
+.payment-details{display:none;background:var(--bg);border-radius:14px;padding:1.2rem;margin-bottom:1rem;}
+.payment-details.active{display:block;}
+.card-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.submit-btn{width:100%;background:var(--blue);color:white;border:none;padding:1rem;border-radius:100px;font-size:1rem;font-weight:600;cursor:pointer;margin-top:0.5rem;transition:all 0.3s ease;font-family:'DM Sans',sans-serif;}
+.submit-btn:hover{background:#1d4ed8;transform:scale(1.02);box-shadow:0 8px 24px rgba(37,99,235,0.35);}
+footer{background:var(--dark);color:white;padding:3rem 5% 1.5rem;}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:3rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,0.1);}
+.footer-brand h3{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:0.8rem;}
+.footer-brand p{color:#9ca3af;font-size:0.85rem;line-height:1.7;font-family:'DM Sans',sans-serif;}
+.footer-col h4{font-size:0.85rem;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:1px;margin-bottom:1rem;font-family:'DM Sans',sans-serif;}
+.footer-col ul{list-style:none;}
+.footer-col li{margin-bottom:0.6rem;}
+.footer-col a{color:#9ca3af;text-decoration:none;font-size:0.85rem;transition:0.2s;font-family:'DM Sans',sans-serif;}
+.footer-col a:hover{color:white;}
+.contact-item{color:#9ca3af;font-size:0.85rem;margin-bottom:0.6rem;font-family:'DM Sans',sans-serif;}
+.footer-bottom{max-width:1200px;margin:1.5rem auto 0;text-align:center;color:#4b5563;font-size:0.8rem;font-family:'DM Sans',sans-serif;}
+.fade-up{opacity:0;transform:translateY(40px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+.fade-up-delay-1{transition-delay:0.1s}.fade-up-delay-2{transition-delay:0.2s}
+.fade-up-delay-3{transition-delay:0.3s}.fade-up-delay-4{transition-delay:0.4s}
+@media(max-width:1024px){.product-grid,.why-grid,.reviews-grid,.inv-category-content .product-grid{grid-template-columns:repeat(2,1fr)}.promo-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:repeat(2,1fr)}.product-detail-panel.show{grid-template-columns:1fr}}
+@media(max-width:768px){
+  nav{padding:0 1rem;}.nav-links{display:none;}.nav-user{display:none;}.mobile-menu-btn{display:block;}
+  .modal-box{max-width:100%;margin:0.5rem;}
+  .slide.active{flex-direction:column-reverse;}.slide-text{padding:2rem 5%;align-items:center;text-align:center;}
+  .slide-img-col{padding:2rem 5% 1rem;min-height:200px;}.slide-img-col img{max-height:180px;}
+  .slide-text h1{font-size:2.2rem;}.slide-cats{justify-content:center;}
+  .product-grid{grid-template-columns:1fr;}.product-actions{flex-direction:row;gap:0.4rem;}
+  .btn-view,.btn-cart,.btn-buy{flex:1;min-width:0;padding:0.5rem 0.2rem;font-size:0.65rem;}
+  .features-row{grid-template-columns:repeat(2,1fr);}.why-grid{grid-template-columns:1fr;}.reviews-grid{grid-template-columns:1fr;}
+  .form-row,.card-row,.panel-specs{grid-template-columns:1fr;}.payment-options{flex-direction:column;}
+  .inv-category-content .product-grid{grid-template-columns:1fr;}.product-detail-panel.show{grid-template-columns:1fr;}
+  .panel-img-side{min-height:200px;}.panel-img-side img{max-height:150px;}.slide-prev,.slide-next{display:none;}.cart-panel{max-width:100%;}
+  .nav-user{display:none !important;}
+  .mobile-menu-user{display:flex !important;align-items:center;gap:1rem;padding:1rem;margin:0.5rem 0;background:linear-gradient(135deg,#f0f4ff,#e8f0fe);border-radius:16px;border:1px solid #2563eb30;cursor:pointer;transition:all 0.3s ease;}
+  .mobile-menu-user.logged-in{background:linear-gradient(135deg,#2563eb10,#1d4ed810);border:1px solid #2563eb40;}
+  .mobile-user-avatar{width:45px;height:45px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:white;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700;border:2px solid white;}
+  .mobile-user-info{flex:1;}
+  .mobile-user-name{font-size:1rem;font-weight:700;color:#1d1d1f;margin-bottom:3px;font-family:'DM Sans',sans-serif;}
+  .mobile-user-email{font-size:0.8rem;color:#6b7280;font-family:'DM Sans',sans-serif;}
+  .mobile-user-badge{background:#2563eb;color:white;font-size:0.7rem;padding:2px 8px;border-radius:20px;margin-left:8px;}
+}
+@media(max-width:480px){nav{height:52px;}.modal-body{padding:0.7rem 0.9rem 0.9rem;}.product-actions{flex-direction:column;}.btn-view,.btn-cart,.btn-buy{width:100%;font-size:0.72rem;}}
+
+/* TOAST */
+#toastNotif{position:fixed;bottom:2rem;right:2rem;z-index:9999;transform:translateY(100px);opacity:0;transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);pointer-events:none;}
+#toastNotif>div{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;padding:1rem 1.5rem;border-radius:14px;font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:500;box-shadow:0 12px 40px rgba(0,0,0,0.3);display:flex;align-items:center;gap:0.8rem;max-width:320px;}
+#toastIcon{font-size:1.2rem;}
+
+/* PROFILE MODAL */
+#profileModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);backdrop-filter:blur(8px);z-index:900;align-items:center;justify-content:center;}
+#profileModal>div{background:#fff;border-radius:20px;width:100%;max-width:420px;margin:1rem;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.3);animation:modalBounce 0.4s cubic-bezier(0.34,1.56,0.64,1);}
+#profileModal>div>div:first-child{background:linear-gradient(135deg,#2563eb,#1d4ed8);padding:1.5rem;position:relative;text-align:center;}
+#profileModal button{position:absolute;top:0.8rem;right:0.8rem;background:rgba(255,255,255,0.2);border:none;border-radius:50%;width:28px;height:28px;cursor:pointer;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1rem;}
+#profileAvatarLarge{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,0.25);color:#fff;font-size:1.6rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 0.6rem;border:3px solid rgba(255,255,255,0.4);font-family:'DM Sans',sans-serif;}
+#profileModalName{color:#fff;font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;}
+#profileModalEmail{color:rgba(255,255,255,0.75);font-size:0.8rem;font-family:'DM Sans',sans-serif;margin-top:0.2rem;}
+#profileContent{padding:1.5rem;}
+#profileModal>div>div:last-child{padding:0 1.5rem 1.5rem;display:flex;gap:0.7rem;}
+#profileModal>div>div:last-child button{position:static;flex:1;padding:0.65rem;background:#dbeafe;color:#2563eb;border:none;border-radius:100px;font-size:0.85rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;}
+#profileModal>div>div:last-child button:last-child{background:#fee2e2;color:#dc2626;}
+#orderHistoryModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);backdrop-filter:blur(8px);z-index:900;align-items:center;justify-content:center;}
+#orderHistoryModal>div{background:#fff;border-radius:20px;width:100%;max-width:800px;margin:1rem;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.3);max-height:85vh;display:flex;flex-direction:column;animation:modalBounce 0.4s cubic-bezier(0.34,1.56,0.64,1);}
+#orderHistoryModal>div>div:first-child{background:linear-gradient(135deg,#2563eb,#1d4ed8);padding:1.2rem 1.5rem;display:flex;align-items:center;justify-content:space-between;}
+#orderHistoryModal>div>div:first-child div{color:#fff;font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;}
+#orderHistoryModal>div>div:first-child button{background:rgba(255,255,255,0.2);border:none;border-radius:50%;width:28px;height:28px;cursor:pointer;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1rem;}
+#orderHistoryContent{padding:1.5rem;overflow-y:auto;flex:1;}
+#specsModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);backdrop-filter:blur(8px);z-index:900;align-items:center;justify-content:center;}
+#specsModal>div{background:#fff;border-radius:20px;width:100%;max-width:400px;margin:1rem;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.3);animation:modalBounce 0.4s cubic-bezier(0.34,1.56,0.64,1);}
+#specsModal>div>div:first-child{background:linear-gradient(135deg,#1d1d1f,#374151);padding:1.2rem 1.5rem;display:flex;align-items:center;justify-content:space-between;}
+#specTitle{color:#fff;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;}
+#specsModal>div>div:first-child button{background:rgba(255,255,255,0.15);border:none;border-radius:50%;width:28px;height:28px;cursor:pointer;color:#fff;font-size:1rem;display:flex;align-items:center;justify-content:center;}
+#specBody{padding:1.5rem;display:flex;flex-direction:column;gap:0.8rem;}
+#specsModal>div>div:last-child{padding:0 1.5rem 1.5rem;}
+#specsModal>div>div:last-child button{width:100%;padding:0.7rem;background:#1d1d1f;color:#fff;border:none;border-radius:100px;font-size:0.88rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;}
+
+/* SUCCESS MODAL — redesigned */
+#modalOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);backdrop-filter:blur(10px);z-index:900;align-items:center;justify-content:center;}
+#modalOverlay>div{background:#fff;border-radius:24px;width:100%;max-width:360px;margin:1rem;overflow:hidden;box-shadow:0 32px 80px rgba(0,0,0,0.35);animation:modalBounce 0.5s cubic-bezier(0.34,1.56,0.64,1);}
+#modalOverlay>div>div:first-child{background:linear-gradient(135deg,#16a34a,#15803d);padding:1.8rem 1.5rem 1.4rem;text-align:center;position:relative;overflow:hidden;}
+#modalOverlay>div>div:first-child::before{content:'';position:absolute;top:-30px;left:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,0.08);}
+#modalOverlay>div>div:first-child::after{content:'';position:absolute;bottom:-20px;right:-20px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.06);}
+#modalOverlay>div>div:first-child div{font-size:2.8rem;margin-bottom:0.6rem;position:relative;z-index:1;animation:iconPop 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.2s both;}
+#modalTitle{color:#fff;font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;position:relative;z-index:1;}
+#modalOverlay>div>div:last-child{padding:1.6rem 1.5rem 1.5rem;}
+#modalMsg{color:#4b5563;font-size:0.9rem;font-family:'DM Sans',sans-serif;line-height:1.65;text-align:center;margin-bottom:0;}
+#pwSuccessActions{display:flex;flex-direction:column;gap:0.6rem;margin-top:1.1rem;}
+#pwSignInBtn{width:100%;padding:0.75rem;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border:none;border-radius:100px;font-size:0.92rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:0.5rem;}
+#pwSignInBtn:hover{transform:scale(1.02);box-shadow:0 8px 24px rgba(37,99,235,0.35);}
+#pwCloseBtn{width:100%;padding:0.65rem;background:#f5f5f7;color:#6b7280;border:none;border-radius:100px;font-size:0.85rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;}
+#pwCloseBtn:hover{background:#e5e7eb;color:#374151;}
+
+/* ===== FIX 1: ERROR MODAL z-index 1100 (auth modal 1000 மேல காட்டும்) ===== */
+#errorModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(4px);z-index:1100;align-items:center;justify-content:center;}
+#errorModal>div{background:#fff;border-radius:20px;width:100%;max-width:340px;margin:1rem;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.4);animation:modalBounce 0.4s cubic-bezier(0.34,1.56,0.64,1);}
+#errorModal>div>div:first-child{background:linear-gradient(135deg,#dc2626,#b91c1c);padding:1.2rem 1.5rem;text-align:center;}
+#errorModal>div>div:first-child div{font-size:1.8rem;margin-bottom:0.3rem;}
+#errorTitle{color:#fff;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;}
+#errorModal>div>div:last-child{padding:1.5rem;}
+#errorMsg{color:#6b7280;font-size:0.88rem;font-family:'DM Sans',sans-serif;line-height:1.6;text-align:center;}
+#errorModal button{width:100%;margin-top:1rem;padding:0.7rem;background:#dc2626;color:#fff;border:none;border-radius:100px;font-size:0.88rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;}
+
+/* SUPPORT + FORGOT MODALS */
+.simple-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);backdrop-filter:blur(8px);z-index:920;align-items:center;justify-content:center;}
+.simple-modal .box{background:#fff;border-radius:20px;width:100%;max-width:380px;margin:1rem;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.25);display:flex;flex-direction:column;animation:modalBounce 0.35s ease;}
+.simple-modal .body{padding:1rem 1.2rem;overflow:hidden;}
+.simple-modal .head{background:linear-gradient(135deg,#111827,#374151);padding:1.1rem 1.3rem;display:flex;align-items:center;justify-content:space-between;}
+.simple-modal .head .t{color:#fff;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;}
+.simple-modal .head button{background:rgba(255,255,255,0.15);border:none;border-radius:50%;width:30px;height:30px;cursor:pointer;color:#fff;font-size:1rem;display:flex;align-items:center;justify-content:center;}
+.support-grid{display:grid;gap:0.75rem;}
+.faq-item{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--bg);}
+.faq-q{width:100%;text-align:left;border:none;background:transparent;padding:0.9rem 1rem;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:700;color:var(--text);}
+.faq-a{display:none;padding:0 1rem 1rem;color:var(--gray);font-family:'DM Sans',sans-serif;font-size:0.88rem;line-height:1.6;}
+.faq-item.open .faq-a{display:block;}
+.pill{display:inline-block;background:rgba(37,99,235,0.12);color:#2563eb;border:1px solid rgba(37,99,235,0.25);padding:0.2rem 0.55rem;border-radius:999px;font-size:0.72rem;font-weight:700;font-family:'DM Sans',sans-serif;}
+.form-col{display:grid;gap:0.7rem;}
+.field{display:grid;gap:0.25rem;}
+.field label{font-size:0.78rem;font-weight:700;color:var(--text);font-family:'DM Sans',sans-serif;}
+.field input{width:100%;padding:0.75rem 0.9rem;border:1.5px solid var(--border);border-radius:12px;font-family:'DM Sans',sans-serif;font-size:0.9rem;outline:none;}
+.field input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,0.12);}
+.btn-row{display:flex;gap:0.6rem;margin-top:0.8rem;}
+.btn-primary{flex:1;background:var(--blue);color:#fff;border:none;padding:0.75rem 0.9rem;border-radius:999px;font-size:0.9rem;font-weight:800;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.btn-ghost{flex:1;background:var(--bg);color:var(--text);border:1px solid var(--border);padding:0.75rem 0.9rem;border-radius:999px;font-size:0.9rem;font-weight:800;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.muted{color:var(--gray);font-family:'DM Sans',sans-serif;font-size:0.85rem;line-height:1.6;}
+.codebox{background:#0b1220;color:#e5e7eb;border-radius:14px;padding:0.9rem 1rem;font-family:monospace;font-size:0.82rem;overflow:auto;border:1px solid rgba(255,255,255,0.08);}
+</style>
+</head>
+<body>
+
+<!-- ===== AUTH MODAL ===== -->
+<div class="modal-overlay" id="authModal" onclick="handleOverlayClick(event)">
+  <div class="modal-box" id="authModalBox">
+    <div class="modal-header">
+      <button class="modal-close" onclick="hideAuthModal()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="modal-apple-icon">🍎</div>
+      <h2 id="authTitle">Welcome Back</h2>
+      <p id="authSubtitle">Sign in to continue shopping</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-tabs">
+        <button class="modal-tab auth-tab active" onclick="switchAuthTab('login')">Sign In</button>
+        <button class="modal-tab auth-tab" onclick="switchAuthTab('signup')">Sign Up</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div class="modal-form auth-form active" id="loginForm">
+        <!-- FIX: Inline error — login page-க்கு போகாம modal-லயே காட்டும் -->
+        <div class="auth-error-inline" id="loginError">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span id="loginErrorMsg"></span>
+        </div>
+        <div class="modal-input-group">
+          <label>Email</label>
+          <div class="modal-input-wrap">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <input type="email" id="loginEmail" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div class="modal-input-group">
+          <label>Password</label>
+          <div class="modal-input-wrap">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="password" id="loginPassword" placeholder="••••••••" required>
+            <button class="modal-eye-btn" onclick="togglePwById('loginPassword',this)" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="modal-forgot"><a href="#" onclick="openForgotPassword(event)">Forgot password?</a></div>
+        <button class="modal-submit" onclick="handleLoginClick()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+          Sign In
+        </button>
+        <div class="modal-divider"><span>or continue with</span></div>
+        <div class="modal-social">
+          <button class="modal-social-btn" onclick="handleGoogleSignIn()">
+            <svg width="15" height="15" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            Google
+          </button>
+          <button class="modal-social-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+            Apple
+          </button>
+        </div>
+        <div class="modal-switch">No account? <a onclick="switchAuthTab('signup')">Sign Up free</a></div>
+      </div>
+
+      <!-- SIGNUP FORM -->
+      <div class="modal-form auth-form" id="signupForm">
+        <!-- FIX: Inline error for signup too -->
+        <div class="auth-error-inline" id="signupError">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span id="signupErrorMsg"></span>
+        </div>
+        <div class="modal-input-group">
+          <label>Full Name</label>
+          <div class="modal-input-wrap">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <input type="text" id="signupName" placeholder="John Doe" required>
+          </div>
+        </div>
+        <div class="modal-input-group">
+          <label>Email</label>
+          <div class="modal-input-wrap">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <input type="email" id="signupEmail" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div class="modal-input-group">
+          <label>Phone</label>
+          <div class="modal-input-wrap">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.67 19a19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.07 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <input type="tel" id="signupPhone" placeholder="9876543210" maxlength="10" required>
+          </div>
+        </div>
+        <div class="modal-input-group">
+          <label>Password</label>
+          <div class="modal-input-wrap">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="password" id="signupPassword" placeholder="••••••••" required>
+            <button class="modal-eye-btn" onclick="togglePwById('signupPassword',this)" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="modal-input-group">
+          <label>Confirm Password</label>
+          <div class="modal-input-wrap">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="password" id="signupConfirmPassword" placeholder="••••••••" required>
+          </div>
+        </div>
+        <button class="modal-submit" onclick="handleSignupClick()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+          Create Account
+        </button>
+        <div class="modal-switch" style="margin-top:0.5rem;">Have an account? <a onclick="switchAuthTab('login')">Sign In</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FORGOT PASSWORD MODAL -->
+<div class="simple-modal" id="forgotModal" onclick="hideSimpleModalOnOverlay(event,'forgotModal')">
+  <div class="box">
+    <div class="head"><div class="t">Reset Password</div><button onclick="hideSimpleModal('forgotModal')">✕</button></div>
+    <div class="body">
+      <div class="support-grid">
+        <div class="muted"><span class="pill">Step 1</span> Enter your email and generate a reset token.<br><span class="pill">Step 2</span> Paste the token and set a new password.</div>
+        <div class="form-col">
+          <div class="field"><label>Email</label><input type="email" id="fpEmail" placeholder="you@example.com"></div>
+          <button class="btn-primary" onclick="requestResetToken()">Generate reset token</button>
+          <div id="fpTokenBox" style="display:none;"><div class="muted" style="margin-bottom:0.4rem;">Your reset token (dev):</div><div class="codebox" id="fpTokenText"></div></div>
+        </div>
+        <hr style="border:none;border-top:1px solid var(--border);margin:0.5rem 0;">
+        <div class="form-col">
+          <div class="field"><label>Reset token</label><input type="text" id="fpToken" placeholder="paste token here"></div>
+          <div class="field"><label>New password</label><input type="password" id="fpNewPassword" placeholder="minimum 6 characters"></div>
+          <div class="btn-row">
+            <button class="btn-primary" onclick="submitPasswordReset()">Update password</button>
+            <button class="btn-ghost" onclick="hideSimpleModal('forgotModal')">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUPPORT MODAL -->
+<div class="simple-modal" id="supportModal" onclick="hideSimpleModalOnOverlay(event,'supportModal')">
+  <div class="box">
+    <div class="head"><div class="t" id="supportTitle">Support</div><button onclick="hideSimpleModal('supportModal')">✕</button></div>
+    <div class="body" id="supportBody"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toastNotif"><div><span id="toastIcon">✅</span><div><div id="toastTitle" style="font-weight:700;margin-bottom:0.1rem;"></div><div id="toastMsg" style="opacity:0.7;font-size:0.8rem;"></div></div></div></div>
+
+<!-- PROFILE MODAL -->
+<div id="profileModal"><div><div><button onclick="hideProfile()">×</button><div id="profileAvatarLarge"></div><div id="profileModalName"></div><div id="profileModalEmail"></div></div><div id="profileContent"></div><div><button onclick="showOrderHistory()">📦 My Orders</button><button onclick="logout()">🚪 Sign Out</button></div></div></div>
+
+<!-- ORDER HISTORY MODAL -->
+<div id="orderHistoryModal"><div><div><div>📦 Order History</div><button onclick="hideOrderHistory()">×</button></div><div id="orderHistoryContent"></div></div></div>
+
+<!-- SPECS MODAL -->
+<div id="specsModal"><div><div><div id="specTitle"></div><button onclick="closeSpecs()">×</button></div><div id="specBody"></div><div><button onclick="closeSpecs()">Close</button></div></div></div>
+
+<!-- SUCCESS MODAL — attractive redesign -->
+<div id="modalOverlay">
+  <div>
+    <div>
+      <div id="modalIcon">✅</div>
+      <div id="modalTitle"></div>
+    </div>
+    <div>
+      <p id="modalMsg"></p>
+      <div id="pwSuccessActions" style="display:none;">
+        <button id="pwSignInBtn" onclick="closeModal();showAuthModal('login');">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+          Sign In to Your Account
+        </button>
+        <button id="pwCloseBtn" onclick="closeModal()">Close</button>
+      </div>
+      <div id="pwNormalAction">
+        <button onclick="closeModal()" style="width:100%;margin-top:1rem;padding:0.7rem;background:#16a34a;color:#fff;border:none;border-radius:100px;font-size:0.88rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;">OK</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ERROR MODAL -->
+<div id="errorModal"><div><div><div>❌</div><div id="errorTitle"></div></div><div><p id="errorMsg"></p><button onclick="closeErrorModal()">OK</button></div></div></div>
+
+<!-- CART MODAL -->
+<div class="cart-modal-overlay" id="cartModal" onclick="handleCartOverlayClick(event)">
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h3>🛒 My Cart</h3>
+      <div class="cart-header-right">
+        <button class="cart-clear-btn" onclick="clearCart()">Clear All</button>
+        <button class="cart-close-btn" onclick="closeCart()">×</button>
+      </div>
+    </div>
+    <div class="cart-body" id="cartBody"></div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total-row"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+      <div class="cart-total-row"><span>GST (18%)</span><span id="cartTax">₹0</span></div>
+      <div class="cart-total-row"><span>Shipping</span><span style="color:#16a34a;">Free</span></div>
+      <div class="cart-total-row total"><span>Total</span><span id="cartTotal">₹0</span></div>
+      <button class="cart-checkout-btn" onclick="cartCheckout()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        Proceed to Order
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+    iStore
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#inventory">Products</a></li>
+    <li><a href="#order">Order</a></li>
+  </ul>
+  <div class="nav-user">
+    <button class="cart-btn" onclick="openCart()" title="Cart">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-count" id="cartCountBadge">0</span>
+    </button>
+    <button class="nav-user-btn" id="accountIcon" onclick="showAuthModal()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Sign In
+    </button>
+    <div id="profileBadge" class="profile-badge" onclick="toggleProfileDropdown()">
+      <div class="profile-avatar" id="profileAvatar"></div>
+      <span class="profile-name" id="profileTooltip"></span>
+      <span class="profile-chevron">▾</span>
+      <div id="profileDropdown" style="display:none;position:absolute;top:calc(100% + 8px);right:0;background:#fff;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,0.15);border:1px solid var(--border);min-width:180px;z-index:300;overflow:hidden;">
+        <div style="padding:0.8rem 1rem;border-bottom:1px solid var(--border);background:var(--bg);">
+          <div id="dropdownName" style="font-size:0.88rem;font-weight:700;font-family:'DM Sans',sans-serif;color:var(--text);"></div>
+          <div id="dropdownEmail" style="font-size:0.75rem;color:var(--gray);font-family:'DM Sans',sans-serif;"></div>
+        </div>
+        <button onclick="showProfile()" style="width:100%;padding:0.7rem 1rem;border:none;background:none;text-align:left;cursor:pointer;font-size:0.85rem;font-family:'DM Sans',sans-serif;color:var(--text);display:flex;align-items:center;gap:0.6rem;" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background='none'">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> My Profile
+        </button>
+        <button onclick="showOrderHistory()" style="width:100%;padding:0.7rem 1rem;border:none;background:none;text-align:left;cursor:pointer;font-size:0.85rem;font-family:'DM Sans',sans-serif;color:var(--text);display:flex;align-items:center;gap:0.6rem;" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background='none'">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg> My Orders
+        </button>
+        <button onclick="logout()" style="width:100%;padding:0.7rem 1rem;border:none;background:none;text-align:left;cursor:pointer;font-size:0.85rem;font-family:'DM Sans',sans-serif;color:#dc2626;display:flex;align-items:center;gap:0.6rem;border-top:1px solid var(--border);" onmouseover="this.style.background='#fee2e2'" onmouseout="this.style.background='none'">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Sign Out
+        </button>
+      </div>
+    </div>
+  </div>
+  <button class="mobile-menu-btn" id="mobileMenuBtn"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu-overlay" id="mobileMenuOverlay">
+  <ul class="mobile-menu-links">
+    <li><a href="#" onclick="closeMobileMenu()">🏠 Home</a></li>
+    <li><a href="#inventory" onclick="closeMobileMenu()">📱 Products</a></li>
+    <li><a href="#order" onclick="closeMobileMenu()">📦 Order</a></li>
+    <li><a href="#" onclick="closeMobileMenu();openCart();">🛒 Cart (<span id="mobileCartCount">0</span>)</a></li>
+    <li class="mobile-menu-user" id="mobileUserProfile">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Sign In / Account
+    </li>
+  </ul>
+</div>
+
+<!-- HERO -->
+<div class="hero" id="heroWrap">
+  <button class="slide-arrow slide-prev" onclick="changeSlide(-1)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></button>
+  <button class="slide-arrow slide-next" onclick="changeSlide(1)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></button>
+  <div class="slide active" data-cats="iPhone 16 Pro Max|iPhone 16 Pro|iPhone 16|iPhone SE"><div class="slide-text"><div class="slide-eyebrow">All‑new iPhone</div><h1>iPhone 16<br>Pro Max</h1><p>Titanium. Strong. Light. Pro. The most powerful iPhone ever with A18 Pro chip.</p><div class="slide-cats" id="sc0"></div><a href="#order" class="btn-shop">Shop Now →</a></div><div class="slide-img-col"><img src="iphone-16-pro-max.png" alt="iPhone 16 Pro Max"></div></div>
+  <div class="slide" data-cats="MacBook Pro M4|MacBook Air M3|iMac M4|Mac Mini M4"><div class="slide-text"><div class="slide-eyebrow">Supercharged Mac</div><h1>MacBook<br>Pro M4</h1><p>The most capable MacBook Pro ever. Up to 24‑hour battery life with M4 Pro chip.</p><div class="slide-cats" id="sc1"></div><a href="#order" class="btn-shop">Shop Now →</a></div><div class="slide-img-col"><img src="macbook-pro.png" alt="MacBook Pro M4"></div></div>
+  <div class="slide" data-cats="iPad Pro M4|iPad Air M2|iPad mini|iPad 10th Gen"><div class="slide-text"><div class="slide-eyebrow">Incredibly thin</div><h1>iPad Pro<br>M4</h1><p>Impossibly thin at 5.1mm. The first iPad with tandem OLED Ultra Retina XDR display.</p><div class="slide-cats" id="sc2"></div><a href="#order" class="btn-shop">Shop Now →</a></div><div class="slide-img-col"><img src="ipad-pro.png" alt="iPad Pro M4"></div></div>
+  <div class="slide" data-cats="256GB|512GB|1TB"><div class="slide-text"><div class="slide-eyebrow">Spatial Computing</div><h1>Apple<br>Vision Pro</h1><p>Welcome to the era of spatial computing. Digital content that feels like it's really there.</p><div class="slide-cats" id="sc3"></div><a href="#order" class="btn-shop">Shop Now →</a></div><div class="slide-img-col"><img src="vision-pro.png" alt="Apple Vision Pro"></div></div>
+  <div class="slide" data-cats="Watch Ultra 2|Watch Series 10|Watch SE"><div class="slide-text"><div class="slide-eyebrow">Built for adventure</div><h1>Apple Watch<br>Ultra 2</h1><p>The most rugged Apple Watch with titanium case, precision GPS, and 60hr battery.</p><div class="slide-cats" id="sc4"></div><a href="#order" class="btn-shop">Shop Now →</a></div><div class="slide-img-col"><img src="watch-ultra.png" alt="Watch Ultra 2"></div></div>
+  <div class="slide" data-cats="AirPods Pro 2|AirPods Max|AirPods 4|HomePod"><div class="slide-text"><div class="slide-eyebrow">Adaptive Audio</div><h1>AirPods<br>Pro 2</h1><p>Active Noise Cancellation, Transparency mode, and Personalised Spatial Audio with H2 chip.</p><div class="slide-cats" id="sc5"></div><a href="#order" class="btn-shop">Shop Now →</a></div><div class="slide-img-col"><img src="airpods-pro.png" alt="AirPods Pro 2"></div></div>
+  <div class="slide" data-cats="iMac M4|Mac Mini M4|Mac Studio|Mac Pro"><div class="slide-text"><div class="slide-eyebrow">All‑in‑one powerhouse</div><h1>iMac<br>M4</h1><p>24" 4.5K Retina display, M4 chip, and an impossibly thin 11mm design in seven bold colours.</p><div class="slide-cats" id="sc6"></div><a href="#order" class="btn-shop">Shop Now →</a></div><div class="slide-img-col"><img src="imac.png" alt="iMac M4"></div></div>
+  <div class="slide-nav" id="slideDots"></div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap"><div class="ticker-track"><span>MacBook Pro M4</span><span>iPad Pro M4</span><span>Apple Watch Ultra 2</span><span>AirPods Pro 2</span><span>Vision Pro 2</span><span>Vision Air</span><span>Mac Studio</span><span>iMac M4</span><span>HomePod</span><span>Apple Pencil Pro</span><span>MacBook Pro M4</span><span>iPad Pro M4</span><span>Apple Watch Ultra 2</span><span>AirPods Pro 2</span><span>Vision Pro 2</span><span>Vision Air</span><span>Mac Studio</span><span>iMac M4</span><span>HomePod</span><span>Apple Pencil Pro</span></div></div>
+
+<!-- PROMO -->
+<div class="promo-section"><div class="promo-grid"><div class="promo-card flash fade-up fade-up-delay-1"><span class="promo-tag">Ends Today</span><h3>Flash Sale</h3><p>Up to 15% off on iPhone 16 series. Limited time offer!</p><a href="#" class="promo-link">Shop Now →</a></div><div class="promo-card student fade-up fade-up-delay-2"><span class="promo-tag">Verified</span><h3>Student Discount</h3><p>Extra ₹5,000 off on MacBooks with valid student ID</p><a href="#" class="promo-link">Shop Now →</a></div><div class="promo-card bundle fade-up fade-up-delay-3"><span class="promo-tag">Limited</span><h3>Bundle Offer</h3><p>Free AirPods with iPad Pro. Perfect for students!</p><a href="#" class="promo-link">Shop Now →</a></div></div></div>
+
+<!-- FEATURED -->
+<div class="products-section">
+  <div class="featured-label">✦ FEATURED COLLECTION ✦</div>
+  <h2 class="section-title">Trending Models</h2>
+  <p class="section-sub">Click on any product to see full details.</p>
+  <div class="product-grid" id="featuredGrid"></div>
+  <div class="features-row" style="margin-top:2rem">
+    <div class="feature-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><div><h4>57+ Products</h4><p>All categories</p></div></div>
+    <div class="feature-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><div><h4>Genuine Apple</h4><p>Certified reseller</p></div></div>
+    <div class="feature-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><div><h4>Free Shipping</h4><p>Pan India delivery</p></div></div>
+    <div class="feature-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.71"/></svg><div><h4>Easy Returns</h4><p>14-day policy</p></div></div>
+  </div>
+</div>
+
+<!-- INVENTORY -->
+<div class="inventory-section" id="inventory">
+  <div class="featured-label">✦ FULL INVENTORY ✦</div>
+  <h2 class="section-title">All Products</h2>
+  <p class="section-sub">Click on any category to see products</p>
+  <div class="inv-category"><div class="inv-category-header" onclick="toggleCategory('iphone-cat')"><div class="inv-category-left"><div class="inv-category-icon"><i class="fas fa-mobile-alt"></i></div><span class="inv-category-title">iPhone Series</span></div><div style="display:flex;align-items:center;gap:1rem"><span class="inv-category-count">7 products</span><span class="inv-category-arrow" id="iphone-cat-arrow">▼</span></div></div><div class="inv-category-content" id="iphone-cat"><div class="product-grid" id="grid-iphone"></div></div></div>
+  <div class="inv-category"><div class="inv-category-header" onclick="toggleCategory('mac-cat')"><div class="inv-category-left"><div class="inv-category-icon"><i class="fas fa-laptop"></i></div><span class="inv-category-title">Mac Series</span></div><div style="display:flex;align-items:center;gap:1rem"><span class="inv-category-count">6 products</span><span class="inv-category-arrow" id="mac-cat-arrow">▼</span></div></div><div class="inv-category-content" id="mac-cat"><div class="product-grid" id="grid-mac"></div></div></div>
+  <div class="inv-category"><div class="inv-category-header" onclick="toggleCategory('ipad-cat')"><div class="inv-category-left"><div class="inv-category-icon"><i class="fas fa-tablet-alt"></i></div><span class="inv-category-title">iPad Series</span></div><div style="display:flex;align-items:center;gap:1rem"><span class="inv-category-count">4 products</span><span class="inv-category-arrow" id="ipad-cat-arrow">▼</span></div></div><div class="inv-category-content" id="ipad-cat"><div class="product-grid" id="grid-ipad"></div></div></div>
+  <div class="inv-category"><div class="inv-category-header" onclick="toggleCategory('audio-cat')"><div class="inv-category-left"><div class="inv-category-icon"><i class="fas fa-headphones"></i></div><span class="inv-category-title">Audio</span></div><div style="display:flex;align-items:center;gap:1rem"><span class="inv-category-count">5 products</span><span class="inv-category-arrow" id="audio-cat-arrow">▼</span></div></div><div class="inv-category-content" id="audio-cat"><div class="product-grid" id="grid-audio"></div></div></div>
+  <div class="inv-category"><div class="inv-category-header" onclick="toggleCategory('watch-cat')"><div class="inv-category-left"><div class="inv-category-icon"><i class="fas fa-clock"></i></div><span class="inv-category-title">Apple Watch</span></div><div style="display:flex;align-items:center;gap:1rem"><span class="inv-category-count">3 products</span><span class="inv-category-arrow" id="watch-cat-arrow">▼</span></div></div><div class="inv-category-content" id="watch-cat"><div class="product-grid" id="grid-watch"></div></div></div>
+  <div class="inv-category"><div class="inv-category-header" onclick="toggleCategory('vision-cat')"><div class="inv-category-left"><div class="inv-category-icon"><i class="fas fa-vr-cardboard"></i></div><span class="inv-category-title">Vision</span></div><div style="display:flex;align-items:center;gap:1rem"><span class="inv-category-count">4 products</span><span class="inv-category-arrow" id="vision-cat-arrow">▼</span></div></div><div class="inv-category-content" id="vision-cat"><div class="product-grid" id="grid-vision"></div></div></div>
+  <div class="inv-category"><div class="inv-category-header" onclick="toggleCategory('acc-cat')"><div class="inv-category-left"><div class="inv-category-icon"><i class="fas fa-plug"></i></div><span class="inv-category-title">Accessories</span></div><div style="display:flex;align-items:center;gap:1rem"><span class="inv-category-count">5 products</span><span class="inv-category-arrow" id="acc-cat-arrow">▼</span></div></div><div class="inv-category-content" id="acc-cat"><div class="product-grid" id="grid-acc"></div></div></div>
+</div>
+
+<!-- WHY -->
+<div class="why-section"><div class="why-inner"><div class="featured-label">✦ WHY ISTORE</div><h2 class="section-title">Why Choose Us</h2><p class="section-sub">Hover over any card to see the icon come alive</p><div class="why-grid"><div class="why-card"><div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="why-text"><h4>100% Genuine</h4><p>Apple certified products with official warranty</p></div></div><div class="why-card"><div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div><div class="why-text"><h4>Free Shipping</h4><p>Express delivery across India within 2-3 days</p></div></div><div class="why-card"><div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div class="why-text"><h4>Easy EMI</h4><p>No-cost EMI available on all major credit cards</p></div></div><div class="why-card"><div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div><div class="why-text"><h4>24/7 Support</h4><p>Round the clock customer support via chat & call</p></div></div><div class="why-card"><div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/></svg></div><div class="why-text"><h4>Best Prices</h4><p>Competitive pricing with price match guarantee</p></div></div><div class="why-card"><div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.71"/></svg></div><div class="why-text"><h4>Easy Returns</h4><p>14-day hassle-free return & replacement policy</p></div></div></div></div></div>
+
+<!-- REVIEWS -->
+<div class="reviews-section"><div class="reviews-inner"><div class="featured-label">✦ CUSTOMER LOVE</div><h2 class="section-title">What Our Customers Say</h2><p class="section-sub">Trusted by thousands of Apple enthusiasts across India</p><div class="reviews-grid"><div class="review-card fade-up fade-up-delay-1"><div class="stars">★★★★★</div><p class="review-text">"Bought my MacBook Pro from iStore. The delivery was super fast and the product was genuine with proper warranty. Highly recommended!"</p><div class="reviewer"><div class="reviewer-avatar">RS</div><div><div class="reviewer-name">Rahul Sharma</div><div class="reviewer-product">MacBook Pro M4</div></div></div></div><div class="review-card fade-up fade-up-delay-2"><div class="stars">★★★★★</div><p class="review-text">"Best place to buy Apple products in India. Got my iPhone 16 Pro Max at a great price with free express shipping. Amazing experience!"</p><div class="reviewer"><div class="reviewer-avatar" style="background:#0ea5e9">PP</div><div><div class="reviewer-name">Priya Patel</div><div class="reviewer-product">iPhone 16 Pro Max</div></div></div></div><div class="review-card fade-up fade-up-delay-3"><div class="stars">★★★★★</div><p class="review-text">"The iPad Pro M4 is a beast for design work. iStore made the purchase seamless with easy EMI options and excellent customer support."</p><div class="reviewer"><div class="reviewer-avatar" style="background:#ea580c">AM</div><div><div class="reviewer-name">Arjun Menon</div><div class="reviewer-product">iPad Pro M4</div></div></div></div><div class="review-card fade-up fade-up-delay-4"><div class="stars">★★★★</div><p class="review-text">"Got an amazing student discount on MacBook Air. The checkout was smooth and I received it within 2 days. Love the packaging too!"</p><div class="reviewer"><div class="reviewer-avatar" style="background:#16a34a">SG</div><div><div class="reviewer-name">Sneha Gupta</div><div class="reviewer-product">MacBook Air M3</div></div></div></div></div></div></div>
+
+<!-- ORDER -->
+<div class="order-section" id="order">
+  <div class="order-inner">
+    <span class="order-badge-tag">🔒 Secure Checkout</span>
+    <h2>Complete your order.</h2>
+    <p>Confirmation email sent instantly via EmailJS.</p>
+    <div class="benefits"><span>✓ Free Express Shipping</span><span>✓ Apple Certified Warranty</span></div>
+    <div id="orderLoginPrompt" style="display:none;background:#dbeafe;border:1.5px solid #bfdbfe;border-radius:12px;padding:0.9rem 1.1rem;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;">
+      <span style="font-size:0.88rem;font-family:'DM Sans',sans-serif;color:#1d4ed8;font-weight:500;">🔐 Please sign in to place an order</span>
+      <button onclick="showAuthModal()" style="padding:0.45rem 1.1rem;background:var(--blue);color:#fff;border:none;border-radius:100px;font-size:0.82rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;">Sign In</button>
+    </div>
+    <form id="orderForm" onsubmit="handleOrder(event)">
+      <div class="form-row">
+        <div class="form-group"><label>Your Name</label><input type="text" id="customerName" placeholder="John Doe" required></div>
+        <div class="form-group"><label>Email Address</label><input type="email" id="customerEmail" placeholder="john@example.com" required></div>
+      </div>
+      <div class="form-group"><label>Mobile Number</label><div class="phone-wrap"><span class="country-code">+91</span><input type="tel" id="customerPhone" placeholder="9876543210" maxlength="10" required></div></div>
+      <div class="form-group">
+        <label>Device <span id="amountDisplay" style="color:var(--blue);font-weight:700;margin-left:0.5rem;font-size:0.95rem;"></span></label>
+        <select id="modelSelect" onchange="updateAmount()" required>
+          <option value="">Choose Model</option>
+          <optgroup label="iPhone 16 Series"><option value="iPhone 16 Pro Max">iPhone 16 Pro Max — ₹1,59,900</option><option value="iPhone 16 Pro">iPhone 16 Pro — ₹1,34,900</option><option value="iPhone 16 Plus">iPhone 16 Plus — ₹99,900</option><option value="iPhone 16">iPhone 16 — ₹79,900</option></optgroup>
+          <optgroup label="iPhone 15 Series"><option value="iPhone 15 Pro Max">iPhone 15 Pro Max — ₹1,29,900</option><option value="iPhone 15 Pro">iPhone 15 Pro — ₹1,09,900</option><option value="iPhone 15 Plus">iPhone 15 Plus — ₹89,900</option><option value="iPhone 15">iPhone 15 — ₹69,900</option></optgroup>
+          <optgroup label="iPhone 14 Series"><option value="iPhone 14 Pro Max">iPhone 14 Pro Max — ₹99,900</option><option value="iPhone 14 Pro">iPhone 14 Pro — ₹84,900</option><option value="iPhone 14">iPhone 14 — ₹59,900</option></optgroup>
+          <optgroup label="iPhone 13 Series"><option value="iPhone 13 Pro Max">iPhone 13 Pro Max — ₹89,900</option><option value="iPhone 13 Pro">iPhone 13 Pro — ₹79,900</option><option value="iPhone 13">iPhone 13 — ₹49,900</option></optgroup>
+          <optgroup label="iPhone SE"><option value="iPhone SE 3rd Gen">iPhone SE 3rd Gen — ₹39,900</option><option value="iPhone SE 2nd Gen">iPhone SE 2nd Gen — ₹29,900</option></optgroup>
+          <optgroup label="Mac"><option value="MacBook Pro M4">MacBook Pro M4 — ₹1,99,900</option><option value="MacBook Air M3">MacBook Air M3 — ₹1,14,900</option><option value="iMac M4">iMac M4 — ₹1,49,900</option><option value="Mac Mini M4">Mac Mini M4 — ₹59,900</option></optgroup>
+          <optgroup label="iPad"><option value="iPad Pro M4">iPad Pro M4 — ₹1,09,900</option><option value="iPad Air M2">iPad Air M2 — ₹69,900</option><option value="iPad mini 7th Gen">iPad mini 7th Gen — ₹54,900</option><option value="iPad 10th Gen">iPad 10th Gen — ₹39,900</option></optgroup>
+          <optgroup label="Audio"><option value="AirPods Pro 2">AirPods Pro 2 — ₹24,900</option><option value="AirPods Max">AirPods Max — ₹59,900</option><option value="AirPods 4">AirPods 4 — ₹14,900</option></optgroup>
+          <optgroup label="Watch"><option value="Watch Ultra 2">Watch Ultra 2 — ₹89,900</option><option value="Watch Series 10">Watch Series 10 — ₹46,900</option><option value="Watch SE 2nd Gen">Watch SE 2nd Gen — ₹29,900</option></optgroup>
+          <optgroup label="Vision"><option value="Vision Pro 2">Vision Pro 2 — ₹2,99,900</option><option value="Vision Air">Vision Air — ₹1,99,900</option><option value="Apple Vision Pro">Apple Vision Pro — ₹3,49,900</option><option value="Vision Pro Travel Kit">Vision Pro Travel Kit — ₹29,900</option></optgroup>
+          <optgroup label="Accessories"><option value="Apple Pencil Pro">Apple Pencil Pro — ₹14,900</option><option value="Magic Keyboard">Magic Keyboard — ₹10,900</option><option value="AirTag (4 Pack)">AirTag (4 Pack) — ₹10,900</option><option value="MagSafe Charger">MagSafe Charger — ₹4,900</option><option value="Studio Display">Studio Display — ₹1,79,900</option></optgroup>
+        </select>
+      </div>
+      <div class="payment-title">Select Payment Method</div>
+      <div class="payment-options">
+        <div class="pay-option"><input type="radio" name="payment" id="cod" value="cod" onchange="togglePaymentDetails()"><label for="cod"><i class="fas fa-money-bill-wave"></i> Cash on Delivery</label></div>
+        <div class="pay-option"><input type="radio" name="payment" id="card" value="card" onchange="togglePaymentDetails()"><label for="card"><i class="fas fa-credit-card"></i> Credit/Debit</label></div>
+        <div class="pay-option"><input type="radio" name="payment" id="upi" value="upi" onchange="togglePaymentDetails()"><label for="upi"><i class="fas fa-mobile-alt"></i> UPI</label></div>
+      </div>
+      <div class="payment-details" id="codDetails"><div style="font-size:0.85rem;font-weight:600;margin-bottom:0.6rem;font-family:'DM Sans',sans-serif;">Cash on Delivery</div><p style="color:var(--gray);font-size:0.88rem;">Pay with cash when your order arrives. ₹50 handling fee applies.</p></div>
+      <div class="payment-details" id="cardDetails"><div style="font-size:0.85rem;font-weight:600;margin-bottom:0.8rem;font-family:'DM Sans',sans-serif;">Card Information</div><div class="form-group"><label>Card Number</label><input type="text" placeholder="1234 5678 9012 3456" maxlength="19"></div><div class="card-row"><div class="form-group"><label>Expiry</label><input type="text" placeholder="MM/YY" maxlength="5"></div><div class="form-group"><label>CVV</label><input type="text" placeholder="123" maxlength="3"></div></div><div class="form-group"><label>Card Holder</label><input type="text" placeholder="Name on card"></div></div>
+      <div class="payment-details" id="upiDetails"><div style="font-size:0.85rem;font-weight:600;margin-bottom:0.6rem;font-family:'DM Sans',sans-serif;">UPI Payment</div><div class="form-group"><label>UPI ID</label><input type="text" placeholder="username@okhdfcbank"></div><p style="color:var(--gray);font-size:0.8rem;margin-top:0.4rem;">You'll receive a payment request on your UPI app</p></div>
+      <div class="form-group"><label>Shipping Address</label><textarea rows="3" id="shippingAddress" placeholder="Full address with pincode" required></textarea></div>
+      <button type="submit" class="submit-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Confirm Order</button>
+    </form>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><h3>iStore</h3><p>Premium Apple products at your fingertips. Authorized reseller with genuine Apple warranty.</p></div>
+    <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="#">Home</a></li><li><a href="#inventory">Products</a></li><li><a href="#order">Order</a></li></ul></div>
+    <div class="footer-col"><h4>Support</h4><ul><li><a href="#" onclick="openSupport(event,'faq')">FAQ</a></li><li><a href="#" onclick="openSupport(event,'shipping')">Shipping Policy</a></li><li><a href="#" onclick="openSupport(event,'return')">Return Policy</a></li><li><a href="#" onclick="openSupport(event,'privacy')">Privacy Policy</a></li></ul></div>
+    <div class="footer-col"><h4>Contact Us</h4><div class="contact-item"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="8bf8fefbfbe4f9ffcbe2f8ffe4f9eea5e8e4e6">[email&#160;protected]</a></div><div class="contact-item">+91 1800-123-4567</div><div class="contact-item">123 Apple Street, Bengaluru</div></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 iStore. All rights reserved. | Designed with ❤️ in India</p></div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const API_BASE = "http://localhost:8081";
+
+let isLoggedIn=false, userEmail='', userName='', userPhone='', authToken='';
+let cart=[];
+
+// ===== STORAGE =====
+function saveAuthToStorage(){
+  localStorage.setItem('iStoreLoggedIn',isLoggedIn?'true':'false');
+  localStorage.setItem('iStoreEmail',userEmail||'');
+  localStorage.setItem('iStoreName',userName||'');
+  localStorage.setItem('iStorePhone',userPhone||'');
+  localStorage.setItem('iStoreToken',authToken||'');
+}
+function loadAuthFromStorage(){
+  var sl=localStorage.getItem('iStoreLoggedIn'),se=localStorage.getItem('iStoreEmail'),sn=localStorage.getItem('iStoreName'),sp=localStorage.getItem('iStorePhone'),tk=localStorage.getItem('iStoreToken');
+  if(sl==='true'&&se&&tk){isLoggedIn=true;userEmail=se;userName=sn||se.split('@')[0];userPhone=sp||'';authToken=tk;setLoggedInUI(se,userName);}
+  else{isLoggedIn=false;userEmail='';userName='';userPhone='';authToken='';updateOrderLoginPrompt();updateMobileProfile();}
+}
+
+// ===== FIX 1: SHOW ERROR INSIDE AUTH MODAL (not a separate popup that blocks) =====
+// Login error — modal-லயே inline காட்டும்
+function showLoginError(msg){
+  var el=document.getElementById('loginError');
+  var msgEl=document.getElementById('loginErrorMsg');
+  if(el&&msgEl){msgEl.textContent=msg;el.classList.add('show');}
+  // shake the box
+  var box=document.getElementById('authModalBox');
+  if(box){box.style.animation='none';void box.offsetWidth;box.style.animation='modalShake 0.4s ease';}
+}
+function hideLoginError(){
+  var el=document.getElementById('loginError');
+  if(el) el.classList.remove('show');
+}
+
+// Signup error — modal-லயே inline காட்டும்
+function showSignupError(msg){
+  var el=document.getElementById('signupError');
+  var msgEl=document.getElementById('signupErrorMsg');
+  if(el&&msgEl){msgEl.textContent=msg;el.classList.add('show');}
+  var box=document.getElementById('authModalBox');
+  if(box){box.style.animation='none';void box.offsetWidth;box.style.animation='modalShake 0.4s ease';}
+}
+function hideSignupError(){
+  var el=document.getElementById('signupError');
+  if(el) el.classList.remove('show');
+}
+
+// ===== FIX 2: CLEAR FORM FIELDS AFTER SUCCESS =====
+function clearLoginForm(){
+  var ids=['loginEmail','loginPassword'];
+  ids.forEach(function(id){var el=document.getElementById(id);if(el) el.value='';});
+  hideLoginError();
+}
+function clearSignupForm(){
+  var ids=['signupName','signupEmail','signupPhone','signupPassword','signupConfirmPassword'];
+  ids.forEach(function(id){var el=document.getElementById(id);if(el) el.value='';});
+  hideSignupError();
+}
+
+// ===== SIMPLE MODALS =====
+function showSimpleModal(id){var el=document.getElementById(id);if(el){el.style.display='flex';document.body.style.overflow='hidden';}}
+function hideSimpleModal(id){var el=document.getElementById(id);if(el){el.style.display='none';document.body.style.overflow='';}}
+function hideSimpleModalOnOverlay(e,id){if(e&&e.target&&e.target.id===id) hideSimpleModal(id);}
+
+// ===== FORGOT PASSWORD =====
+function openForgotPassword(e){
+  if(e) e.preventDefault();
+  hideAuthModal();
+  var em=document.getElementById('fpEmail');
+  if(em) em.value=(document.getElementById('loginEmail')?document.getElementById('loginEmail').value.trim():'')||userEmail||'';
+  var tb=document.getElementById('fpTokenBox');if(tb) tb.style.display='none';
+  var tt=document.getElementById('fpTokenText');if(tt) tt.textContent='';
+  var t=document.getElementById('fpToken');if(t) t.value='';
+  var np=document.getElementById('fpNewPassword');if(np) np.value='';
+  showSimpleModal('forgotModal');
+}
+async function requestResetToken(){
+  var email=document.getElementById('fpEmail')?document.getElementById('fpEmail').value.trim():'';
+  if(!email){showErrorModal('Missing Email','Please enter your email.');return;}
+  try{
+    const res=await fetch(API_BASE+'/api/auth/forgot-password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})});
+    const data=await res.json().catch(()=>({}));
+    if(!res.ok||!data.success){showErrorModal('Failed',data.message||'Could not generate token.');return;}
+    if(data.resetToken){var tb=document.getElementById('fpTokenBox'),tt=document.getElementById('fpTokenText');if(tt) tt.textContent=data.resetToken;if(tb) tb.style.display='block';var t=document.getElementById('fpToken');if(t&&!t.value) t.value=data.resetToken;}
+    showToast('Token Generated',data.message||'Reset token generated.','ok');
+  }catch(err){showErrorModal('Failed','Backend not reachable on '+API_BASE);}
+}
+async function submitPasswordReset(){
+  var token=document.getElementById('fpToken')?document.getElementById('fpToken').value.trim():'';
+  var newPassword=document.getElementById('fpNewPassword')?document.getElementById('fpNewPassword').value:'';
+  if(!token||!newPassword){showErrorModal('Missing Fields','Please enter token and new password.');return;}
+  if(newPassword.length<6){showErrorModal('Weak Password','Password minimum 6 characters.');return;}
+  try{
+    const res=await fetch(API_BASE+'/api/auth/reset-password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,newPassword})});
+    const data=await res.json().catch(()=>({}));
+    if(!res.ok||!data.success){showErrorModal('Reset Failed',data.message||'Could not reset password.');return;}
+    hideSimpleModal('forgotModal');
+    showModal('Password Updated!',data.message||'Your password has been updated successfully. Please sign in to continue shopping.','password');
+    showAuthModal();switchAuthTab('login');
+  }catch(err){showErrorModal('Reset Failed','Backend not reachable on '+API_BASE);}
+}
+
+// ===== SUPPORT =====
+function openSupport(e,type){
+  if(e) e.preventDefault();
+  var title=document.getElementById('supportTitle'),body=document.getElementById('supportBody');
+  if(!title||!body) return;
+  var tMap={faq:'FAQ',shipping:'Shipping Policy',return:'Return Policy',privacy:'Privacy Policy'};
+  title.textContent=tMap[type]||'Support';
+  if(type==='faq'){body.innerHTML='<div class="support-grid">'+faqItem('How do I place an order?','Go to the Order section, fill your details, choose payment method and click Confirm Order.')+faqItem('Where can I see my order history?','Open profile → My Orders. Your orders are fetched from the MySQL database.')+faqItem('What payment methods are supported?','Cash on Delivery, Card, and UPI.')+faqItem('I forgot my password. What now?','Click Forgot password? on the login popup to generate a reset token.')+faqItem('My order history is empty?','Make sure you are signed in with the same account you used to place orders.')+'</div>';}
+  else if(type==='shipping'){body.innerHTML='<div class="support-grid"><div class="muted"><span class="pill">Delivery</span> Orders processed in 24–48 hours. Estimated delivery shown after placing order.</div><div class="muted"><span class="pill">Shipping charges</span> Free shipping on all orders.</div><div class="muted"><span class="pill">Address</span> Please enter complete address with landmark and PIN code.</div></div>';}
+  else if(type==='return'){body.innerHTML='<div class="support-grid"><div class="muted"><span class="pill">Return window</span> Returns accepted within 7 days of delivery (unused, original packaging).</div><div class="muted"><span class="pill">Damaged item</span> Contact support within 24 hours with unboxing video/photos.</div><div class="muted"><span class="pill">Refund</span> Refunds processed after inspection.</div></div>';}
+  else if(type==='privacy'){body.innerHTML='<div class="support-grid"><div class="muted"><span class="pill">Data</span> We store account and order details to provide history and support.</div><div class="muted"><span class="pill">Security</span> Passwords stored securely (hashed). Do not share your password.</div><div class="muted"><span class="pill">Contact</span> For privacy questions: support@istore.com</div></div>';}
+  showSimpleModal('supportModal');
+}
+function faqItem(q,a){return'<div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>'+escapeHtml(q)+'</span><span style="color:var(--gray);font-weight:900;">+</span></button><div class="faq-a">'+escapeHtml(a)+'</div></div>';}
+function toggleFaq(btn){var item=btn.closest('.faq-item');if(!item) return;item.classList.toggle('open');var s=btn.querySelector('span:last-child');if(s) s.textContent=item.classList.contains('open')?'–':'+';}
+function escapeHtml(str){return String(str||'').replace(/[&<>"']/g,function(m){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]);});}
+
+// PRICE MAP
+const priceMap={"iPhone 17 Pro Max":159900,"iPhone 17 Pro":134900,"iPhone 17 Air":109900,"iPhone 17":79900,"iPhone 16 Pro Max":144900,"iPhone 16 Pro":119900,"iPhone 16 Plus":99900,"iPhone 16":79900,"iPhone 15 Pro Max":129900,"iPhone 15 Pro":109900,"iPhone 15 Plus":89900,"iPhone 15":69900,"iPhone 14 Pro Max":99900,"iPhone 14 Pro":84900,"iPhone 14 Plus":79900,"iPhone 14":59900,"iPhone 13 Pro Max":89900,"iPhone 13 Pro":79900,"iPhone 13":49900,"iPhone SE 3rd Gen":39900,"iPhone SE 2nd Gen":29900,"MacBook Pro M4":199900,"MacBook Air M3":114900,"iMac M4":149900,"Mac Mini M4":59900,"Mac Studio M4 Max":229900,"Mac Pro M4 Ultra":799900,"iPad Pro M4":109900,"iPad Air M2":69900,"iPad mini 7th Gen":54900,"iPad 10th Gen":39900,"AirPods Pro 2":24900,"AirPods Max":59900,"AirPods 4":14900,"HomePod 2nd Gen":32900,"HomePod mini":10900,"Watch Ultra 2":89900,"Watch Series 10":46900,"Watch SE 2nd Gen":29900,"Apple Vision Pro":349900,"Vision Pro 2":299900,"Vision Air":199900,"Vision Pro Travel Kit":29900,"Apple Pencil Pro":14900,"Magic Keyboard":10900,"AirTag (4 Pack)":10900,"MagSafe Charger":4900,"Studio Display":179900};
+const deviceData={"iPhone 16 Pro Max":{cpu:"A18 Pro",camera:"48MP Triple",display:'6.9" ProMotion',battery:"28 hrs"},"iPhone 16 Pro":{cpu:"A18 Pro",camera:"48MP Dual",display:'6.3" ProMotion',battery:"24 hrs"},"iPhone 16 Plus":{cpu:"A18",camera:"48MP Dual",display:'6.7" OLED',battery:"26 hrs"},"iPhone 16":{cpu:"A18",camera:"48MP",display:'6.1" OLED',battery:"22 hrs"},"iPhone 15 Pro Max":{cpu:"A17 Pro",camera:"48MP Triple",display:'6.7" ProMotion',battery:"29 hrs"},"iPhone 15 Pro":{cpu:"A17 Pro",camera:"48MP Triple",display:'6.1" ProMotion',battery:"23 hrs"},"iPhone 14 Pro Max":{cpu:"A16",camera:"48MP Triple",display:'6.7" ProMotion',battery:"29 hrs"},"iPhone 14 Pro":{cpu:"A16",camera:"48MP Triple",display:'6.1" ProMotion',battery:"23 hrs"},"iPhone 13":{cpu:"A15",camera:"12MP Dual",display:'6.1" OLED',battery:"19 hrs"},"iPhone SE 3rd Gen":{cpu:"A15",camera:"12MP",display:'4.7" LCD',battery:"15 hrs"},"MacBook Pro M4":{cpu:"Apple M4 Pro",camera:"N/A",display:'14" Retina XDR',battery:"24 hrs"},"MacBook Air M3":{cpu:"Apple M3",camera:"N/A",display:'13" Liquid Retina',battery:"18 hrs"},"iPad Pro M4":{cpu:"Apple M4",camera:"12MP Ultra Wide",display:'11" Ultra Retina XDR',battery:"10 hrs"},"AirPods Pro 2":{cpu:"H2 Chip",camera:"N/A",display:"In-ear",battery:"6+30 hrs"},"Watch Ultra 2":{cpu:"S9 SiP",camera:"N/A",display:"49mm Always-On",battery:"60 hrs"},"Apple Vision Pro":{cpu:"M2 + R1",camera:"12MP + IR x2",display:"4K Micro-OLED/eye",battery:"2.5 hrs"},"Vision Pro 2":{cpu:"M4 + R2",camera:"Enhanced",display:"8K Micro-OLED/eye",battery:"3 hrs"}};
+
+// TOAST
+function showToast(title,msg,icon){
+  var t=document.getElementById('toastNotif');if(!t) return;
+  document.getElementById('toastIcon').innerHTML=icon==='cart'?'🛒':icon==='ok'?'✅':icon||'✅';
+  document.getElementById('toastTitle').textContent=title;
+  document.getElementById('toastMsg').textContent=msg;
+  t.style.transform='translateY(0)';t.style.opacity='1';
+  setTimeout(()=>{t.style.transform='translateY(100px)';t.style.opacity='0';},3500);
+}
+function showModal(title,msg,type){
+  var ov=document.getElementById('modalOverlay');
+  if(!ov) return;
+  var icon=document.getElementById('modalIcon');
+  var titleEl=document.getElementById('modalTitle');
+  var msgEl=document.getElementById('modalMsg');
+  var pwActions=document.getElementById('pwSuccessActions');
+  var normalAction=document.getElementById('pwNormalAction');
+  if(titleEl) titleEl.textContent=title;
+  if(msgEl) msgEl.textContent=msg;
+  if(icon){
+    if(type==='password'){icon.textContent='🔑';}
+    else if(type==='order'){icon.textContent='🎉';}
+    else{icon.textContent='✅';}
+  }
+  if(type==='password'){
+    if(pwActions) pwActions.style.display='flex';
+    if(normalAction) normalAction.style.display='none';
+  } else {
+    if(pwActions) pwActions.style.display='none';
+    if(normalAction) normalAction.style.display='block';
+  }
+  ov.style.display='flex';
+}
+function closeModal(){var ov=document.getElementById('modalOverlay');if(ov) ov.style.display='none';}
+function showErrorModal(title,msg){var ov=document.getElementById('errorModal');if(!ov){alert(title+': '+msg);return;}document.getElementById('errorTitle').textContent=title;document.getElementById('errorMsg').textContent=msg;ov.style.display='flex';}
+function closeErrorModal(){var ov=document.getElementById('errorModal');if(ov) ov.style.display='none';}
+function viewSpecs(model){var data=deviceData[model]||{};var titleEl=document.getElementById('specTitle'),bodyEl=document.getElementById('specBody'),modal=document.getElementById('specsModal');if(titleEl) titleEl.textContent=model;if(bodyEl){var rows=[['Chipset',data.cpu||'A-series'],['Display',data.display||'Retina'],['Camera',data.camera||'Standard'],['Battery',data.battery||'Standard']];bodyEl.innerHTML=rows.map(([l,v])=>`<div style="display:flex;justify-content:space-between;padding:0.65rem 0;border-bottom:1px solid #e5e7eb;font-family:'DM Sans',sans-serif;"><span style="font-size:0.8rem;color:#6b7280;font-weight:500;">${l}</span><span style="font-size:0.88rem;font-weight:700;">${v}</span></div>`).join('');}if(modal) modal.style.display='flex';}
+function closeSpecs(){var m=document.getElementById('specsModal');if(m) m.style.display='none';}
+
+// AUTH MODAL
+function showAuthModal(tab){var m=document.getElementById('authModal');if(m){m.classList.add('active');document.body.style.overflow='hidden';}if(tab) switchAuthTab(tab);}
+function hideAuthModal(){var m=document.getElementById('authModal');if(m){m.classList.remove('active');document.body.style.overflow='';}}
+function handleOverlayClick(e){if(e.target===document.getElementById('authModal')) hideAuthModal();}
+document.addEventListener('keydown',function(e){if(e.key==='Escape') hideAuthModal();});
+
+function switchAuthTab(tab){
+  document.querySelectorAll('.auth-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.auth-form').forEach(f=>f.classList.remove('active'));
+  hideLoginError();hideSignupError();
+  var titleEl=document.getElementById('authTitle'),subEl=document.getElementById('authSubtitle');
+  if(tab==='login'){document.querySelectorAll('.auth-tab')[0].classList.add('active');document.getElementById('loginForm').classList.add('active');if(titleEl) titleEl.textContent='Welcome Back';if(subEl) subEl.textContent='Sign in to continue';}
+  else{document.querySelectorAll('.auth-tab')[1].classList.add('active');document.getElementById('signupForm').classList.add('active');if(titleEl) titleEl.textContent='Create Account';if(subEl) subEl.textContent='Join iStore today';}
+}
+
+function togglePwById(id,btn){var inp=document.getElementById(id);if(!inp) return;var hide=inp.type==='password';inp.type=hide?'text':'password';btn.innerHTML=hide?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>':'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';}
+
+function updateMobileProfile(){var mobileUser=document.getElementById('mobileUserProfile');if(!mobileUser) return;if(isLoggedIn&&userEmail){var displayName=userName||userEmail.split('@')[0],firstName=displayName.split(' ')[0],initial=(userName||userEmail).charAt(0).toUpperCase(),shortName=firstName.length>12?firstName.substring(0,10)+'...':firstName,shortEmail=userEmail.length>18?userEmail.substring(0,15)+'...':userEmail;mobileUser.innerHTML='<div class="mobile-user-avatar">'+initial+'</div><div class="mobile-user-info"><div class="mobile-user-name">'+shortName+'<span class="mobile-user-badge">PRO</span></div><div class="mobile-user-email">'+shortEmail+'</div></div>';mobileUser.onclick=function(){showProfile();};mobileUser.classList.add('logged-in');}else{mobileUser.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><div class="mobile-user-info"><div class="mobile-user-name" style="color:#2563eb;">Sign In / Register</div><div class="mobile-user-email">Access your account</div></div>';mobileUser.onclick=function(){showAuthModal();};mobileUser.classList.remove('logged-in');}}
+
+function setLoggedInUI(email,name){
+  var ai=document.getElementById('accountIcon'),pb=document.getElementById('profileBadge');
+  if(ai) ai.style.display='none';
+  if(pb){pb.style.display='flex';var pa=document.getElementById('profileAvatar'),pt=document.getElementById('profileTooltip'),dn=document.getElementById('dropdownName'),de=document.getElementById('dropdownEmail');if(pa) pa.textContent=(name||email).charAt(0).toUpperCase();if(pt) pt.textContent=name||email.split('@')[0];if(dn) dn.textContent=name||email.split('@')[0];if(de) de.textContent=email;}
+  updateMobileProfile();
+  var ce=document.getElementById('customerEmail');if(ce) ce.value=email;
+  var cn=document.getElementById('customerName');if(cn&&name) cn.value=name;
+  var cp=document.getElementById('customerPhone');if(cp&&userPhone) cp.value=userPhone;
+  updateOrderLoginPrompt();
+}
+function updateOrderLoginPrompt(){var p=document.getElementById('orderLoginPrompt');if(p) p.style.display=isLoggedIn?'none':'flex';}
+
+// ===== LOGIN — error modal-க்கு போகாம inline காட்டும் =====
+async function handleLoginClick(){
+  hideLoginError();
+  var email=document.getElementById('loginEmail')?document.getElementById('loginEmail').value.trim():'';
+  var pw=document.getElementById('loginPassword')?document.getElementById('loginPassword').value:'';
+  if(!email||!pw){showLoginError('Please fill email and password.');return;}
+  var btn=document.querySelector('#loginForm .modal-submit');
+  if(btn){btn.textContent='Signing in...';btn.disabled=true;}
+  try{
+    const res=await fetch(API_BASE+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pw})});
+    const data=await res.json().catch(()=>({}));
+    if(!res.ok||!data.success){
+      showLoginError(data.message||'Invalid email or password.');
+      if(btn){btn.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg> Sign In';btn.disabled=false;}
+      return;
+    }
+    // SUCCESS — clear form, close modal
+    clearLoginForm(); // ✅ FIX 2: form clear
+    isLoggedIn=true;userEmail=data.email||email;userName=data.name||email.split('@')[0];userPhone=data.phone||'';authToken=data.token||'';
+    saveAuthToStorage();setLoggedInUI(userEmail,userName);
+    hideAuthModal();
+    showToast('Welcome back!',data.message||('Signed in as '+userName),'ok');
+  }catch(err){
+    showLoginError('Backend not reachable. Make sure Spring Boot is running.');
+  }
+  if(btn){btn.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg> Sign In';btn.disabled=false;}
+}
+
+// ===== SIGNUP — error inline காட்டும், success-ல form clear =====
+async function handleSignupClick(){
+  hideSignupError();
+  var name=document.getElementById('signupName')?document.getElementById('signupName').value.trim():'';
+  var email=document.getElementById('signupEmail')?document.getElementById('signupEmail').value.trim():'';
+  var phone=document.getElementById('signupPhone')?document.getElementById('signupPhone').value.trim():'';
+  var pw=document.getElementById('signupPassword')?document.getElementById('signupPassword').value:'';
+  var cpw=document.getElementById('signupConfirmPassword')?document.getElementById('signupConfirmPassword').value:'';
+  if(!name||!email||!phone||!pw||!cpw){showSignupError('Please fill all fields.');return;}
+  if(pw!==cpw){showSignupError('Passwords do not match.');return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showSignupError('Enter a valid email address.');return;}
+  if(!/^[6-9][0-9]{9}$/.test(phone)){showSignupError('Enter a valid 10-digit mobile number.');return;}
+  var btn=document.querySelector('#signupForm .modal-submit');
+  if(btn){btn.textContent='Creating...';btn.disabled=true;}
+  try{
+    const res=await fetch(API_BASE+'/api/auth/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,phone,password:pw})});
+    const data=await res.json().catch(()=>({}));
+    if(!res.ok||!data.success){
+      showSignupError(data.message||'Could not create account.');
+      if(btn){btn.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg> Create Account';btn.disabled=false;}
+      return;
+    }
+    // SUCCESS — clear form, close modal
+    clearSignupForm(); // ✅ FIX 2: form clear
+    isLoggedIn=true;userEmail=data.email||email;userName=data.name||name;userPhone=data.phone||phone;authToken=data.token||'';
+    saveAuthToStorage();setLoggedInUI(userEmail,userName);
+    hideAuthModal();
+    showToast('Account created!',data.message||('Welcome to iStore, '+userName+'!'),'ok');
+  }catch(err){
+    showSignupError('Backend not reachable. Make sure Spring Boot is running.');
+  }
+  if(btn){btn.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg> Create Account';btn.disabled=false;}
+}
+
+function handleGoogleSignIn(){showErrorModal('Not Available','Google sign-in is not connected to backend yet.');}
+function checkLoginStatus(){loadAuthFromStorage();updateOrderLoginPrompt();updateMobileProfile();}
+function toggleProfileDropdown(){var d=document.getElementById('profileDropdown');if(d) d.style.display=d.style.display==='block'?'none':'block';}
+document.addEventListener('click',function(e){var pb=document.getElementById('profileBadge'),pd=document.getElementById('profileDropdown');if(pb&&pd&&!pb.contains(e.target)) pd.style.display='none';});
+function logout(){isLoggedIn=false;userEmail='';userName='';userPhone='';authToken='';['iStoreLoggedIn','iStoreEmail','iStoreName','iStorePhone','iStoreToken'].forEach(k=>localStorage.removeItem(k));var ai=document.getElementById('accountIcon'),pb=document.getElementById('profileBadge'),pd=document.getElementById('profileDropdown');if(ai) ai.style.display='flex';if(pb) pb.style.display='none';if(pd) pd.style.display='none';hideProfile();updateOrderLoginPrompt();updateMobileProfile();showToast('Signed out','See you again soon!','👋');}
+
+function showProfile(){if(!isLoggedIn){showAuthModal();return;}var pd=document.getElementById('profileDropdown');if(pd) pd.style.display='none';var al=document.getElementById('profileAvatarLarge'),mn=document.getElementById('profileModalName'),me=document.getElementById('profileModalEmail');if(al) al.textContent=userEmail.charAt(0).toUpperCase();if(mn) mn.textContent=userName;if(me) me.textContent=userEmail;var c=document.getElementById('profileContent');if(c){var cartTotal=cart.reduce((s,i)=>s+(i.price*i.qty),0);var items=[['Phone',userPhone||'—'],['Member Since',new Date().toLocaleDateString('en-IN',{month:'long',year:'numeric'})],['Cart Items',cart.length],['Cart Value','₹'+cartTotal.toLocaleString('en-IN')]];c.innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;">'+items.map(item=>`<div style="background:#f5f5f7;border-radius:10px;padding:0.7rem 0.9rem;"><div style="font-size:0.7rem;color:#6b7280;font-weight:500;text-transform:uppercase;letter-spacing:0.5px;font-family:DM Sans,sans-serif;">${item[0]}</div><div style="font-size:0.88rem;font-weight:700;margin-top:0.2rem;font-family:DM Sans,sans-serif;">${item[1]}</div></div>`).join('')+'</div>';}var m=document.getElementById('profileModal');if(m) m.style.display='flex';}
+function hideProfile(){var m=document.getElementById('profileModal');if(m) m.style.display='none';}
+
+async function showOrderHistory(){
+  if(!isLoggedIn||!userEmail){showAuthModal();return;}
+  var pd=document.getElementById('profileDropdown');if(pd) pd.style.display='none';
+  hideProfile();
+  var c=document.getElementById('orderHistoryContent');if(!c) return;
+  c.innerHTML='<div style="text-align:center;padding:2rem;color:#6b7280;font-family:DM Sans,sans-serif;"><div style="font-size:1.5rem;margin-bottom:0.5rem;">⏳</div><div style="font-size:0.9rem;">Loading your orders...</div></div>';
+  var m=document.getElementById('orderHistoryModal');if(m) m.style.display='flex';
+  try{
+    const res=await fetch(API_BASE+'/api/orders/history?email='+encodeURIComponent(userEmail));
+    const data=await res.json().catch(()=>({}));
+    if(!res.ok||!data.success){c.innerHTML='<div style="text-align:center;padding:2rem;color:#dc2626;font-family:DM Sans,sans-serif;"><div>⚠️</div><div style="font-size:0.9rem;font-weight:600;">Could not load orders</div><div style="font-size:0.8rem;">'+(data.message||'Backend error')+'</div></div>';return;}
+    var orders=data.orders||[];
+    if(orders.length===0){c.innerHTML='<div style="text-align:center;padding:2rem;color:#6b7280;font-family:DM Sans,sans-serif;"><div style="font-size:2.5rem;margin-bottom:0.8rem;">📦</div><div style="font-size:0.95rem;font-weight:600;margin-bottom:0.5rem;">No orders yet!</div><a href="#order" onclick="hideOrderHistory()" style="color:#2563eb;font-weight:600;font-size:0.88rem;text-decoration:none;">Place your first order</a></div>';return;}
+    var statusColors={PROCESSING:'#f59e0b',Processing:'#f59e0b',DELIVERED:'#16a34a',Delivered:'#16a34a',SHIPPED:'#2563eb',Shipped:'#2563eb',CANCELLED:'#dc2626',Cancelled:'#dc2626'};
+    c.innerHTML='<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-family:DM Sans,sans-serif;font-size:0.85rem;min-width:500px;"><thead><tr style="background:#f5f5f7;">'+['Order ID','Date','Model','Amount','Payment','Status'].map(h=>`<th style="padding:0.7rem 0.8rem;text-align:left;font-size:0.72rem;font-weight:700;color:#6b7280;text-transform:uppercase;">${h}</th>`).join('')+'</tr></thead><tbody>'+orders.map(o=>{var d=new Date(o.orderDate||o.date||o.createdAt),sc=statusColors[o.status]||'#f59e0b',amtRaw=o.totalAmount||o.amount||0,amtDisplay='₹'+Number(amtRaw).toLocaleString('en-IN');return`<tr style="border-bottom:1px solid #e5e7eb;"><td style="padding:0.75rem 0.8rem;font-weight:700;color:#2563eb;">${o.orderId||o.id||'—'}</td><td style="padding:0.75rem 0.8rem;color:#6b7280;">${isNaN(d)?'—':d.toLocaleDateString('en-IN')}</td><td style="padding:0.75rem 0.8rem;font-weight:600;">${o.model||'—'}</td><td style="padding:0.75rem 0.8rem;font-weight:700;">${amtDisplay}</td><td style="padding:0.75rem 0.8rem;color:#6b7280;">${o.paymentMethod||'—'}</td><td style="padding:0.75rem 0.8rem;"><span style="padding:0.2rem 0.7rem;border-radius:100px;font-size:0.72rem;font-weight:600;background:${sc}33;color:${sc};">${o.status||'Processing'}</span></td></tr>`;}).join('')+'</tbody></table></div>';
+  }catch(err){c.innerHTML='<div style="text-align:center;padding:2rem;color:#dc2626;font-family:DM Sans,sans-serif;"><div>❌</div><div style="font-size:0.9rem;font-weight:600;">Backend not reachable</div><div style="font-size:0.8rem;">Make sure Spring Boot is running on '+API_BASE+'</div></div>';}
+}
+function hideOrderHistory(){var m=document.getElementById('orderHistoryModal');if(m) m.style.display='none';}
+
+function updateAmount(){var sel=document.getElementById('modelSelect'),ad=document.getElementById('amountDisplay');if(!sel||!ad) return;var v=sel.value;ad.textContent=(v&&priceMap[v])?' — ₹'+priceMap[v].toLocaleString('en-IN'):'';}
+function togglePaymentDetails(){['codDetails','cardDetails','upiDetails'].forEach(id=>{var el=document.getElementById(id);if(el) el.classList.remove('active');});var checked=document.querySelector('input[name="payment"]:checked'),v=checked?checked.value:'cod',map={cod:'codDetails',card:'cardDetails',upi:'upiDetails'};if(v&&map[v]){var el=document.getElementById(map[v]);if(el) el.classList.add('active');}}
+function selectModel(name){var sel=document.getElementById('modelSelect');if(sel){for(var i=0;i<sel.options.length;i++){if(sel.options[i].value===name){sel.value=name;break;}}}updateAmount();var o=document.getElementById('order');if(o) o.scrollIntoView({behavior:'smooth'});return true;}
+window.goToOrder=selectModel;
+function orderProduct(name){if(!isLoggedIn||!authToken){showAuthModal();return;}selectModel(name);}
+
+async function handleOrder(e){
+  e.preventDefault();
+  var currentlyLoggedIn=isLoggedIn||localStorage.getItem('iStoreLoggedIn')==='true';
+  if(!currentlyLoggedIn){showAuthModal();return;}
+  var btn=e.target.querySelector('.submit-btn'),orig=btn.innerHTML;
+  btn.innerHTML='Processing...';btn.disabled=true;
+  var name=document.getElementById('customerName')?document.getElementById('customerName').value.trim():'';
+  var email=document.getElementById('customerEmail')?document.getElementById('customerEmail').value.trim():'';
+  var phone=document.getElementById('customerPhone')?document.getElementById('customerPhone').value.trim():'';
+  var model=document.getElementById('modelSelect')?document.getElementById('modelSelect').value:'';
+  var address=document.getElementById('shippingAddress')?document.getElementById('shippingAddress').value.trim():'';
+  var checked=document.querySelector('input[name="payment"]:checked'),payRaw=checked?checked.value:'cod',payText={cod:'Cash on Delivery',card:'Credit/Debit Card',upi:'UPI'}[payRaw]||'Cash on Delivery';
+  if(!name||!email||!phone||!model||!address){showErrorModal('Missing Fields','Please fill in all required fields.');btn.innerHTML=orig;btn.disabled=false;return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showErrorModal('Invalid Email','Please enter a valid email address.');btn.innerHTML=orig;btn.disabled=false;return;}
+  if(!/^[6-9][0-9]{9}$/.test(phone)){showErrorModal('Invalid Phone','Please enter a valid 10-digit mobile number.');btn.innerHTML=orig;btn.disabled=false;return;}
+  if(!priceMap[model]){showErrorModal('Invalid Model','Selected model price not found.');btn.innerHTML=orig;btn.disabled=false;return;}
+  try{
+    const res=await fetch(API_BASE+'/api/orders/place',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({customerName:name,customerEmail:email,customerPhone:phone,model,paymentMethod:payText,shippingAddress:address})});
+    const data=await res.json().catch(()=>({}));
+    if(!res.ok||!data.success){showErrorModal('Order Failed',data.message||('Failed to place order. HTTP '+res.status));}
+    else{showModal('Order Confirmed!','Order ID: '+(data.orderId||'')+'\nPayment: '+(data.paymentMethod||payText)+'\nTotal: '+(data.amount||'₹'+priceMap[model].toLocaleString('en-IN'))+'\n\nStored in MySQL successfully.');}
+    e.target.reset();updateAmount();
+    if(isLoggedIn){var ce=document.getElementById('customerEmail');if(ce) ce.value=userEmail;var cn=document.getElementById('customerName');if(cn) cn.value=userName;var cp=document.getElementById('customerPhone');if(cp) cp.value=userPhone;}
+    togglePaymentDetails();
+  }catch(err){showErrorModal('Order Failed','Failed to place order.\n'+(err.message||''));}
+  btn.innerHTML=orig;btn.disabled=false;
+}
+
+// CART
+function addToCart(name,img){var price=priceMap[name]||0,existing=cart.find(i=>i.name===name);if(existing){existing.qty+=1;}else{cart.push({name,price,img,qty:1});}updateCartUI();showToast('Added to Cart',name+' added!','cart');}
+function removeFromCart(name){cart=cart.filter(i=>i.name!==name);updateCartUI();renderCartBody();}
+function updateCartQty(name,delta){var item=cart.find(i=>i.name===name);if(!item) return;item.qty+=delta;if(item.qty<=0){removeFromCart(name);return;}updateCartUI();renderCartBody();}
+function clearCart(){cart=[];updateCartUI();renderCartBody();}
+function updateCartUI(){var total=cart.reduce((s,i)=>s+i.qty,0),badge=document.getElementById('cartCountBadge'),mobileCnt=document.getElementById('mobileCartCount');if(badge){badge.textContent=total;badge.classList.toggle('show',total>0);}if(mobileCnt) mobileCnt.textContent=total;}
+function renderCartBody(){
+  var body=document.getElementById('cartBody'),footer=document.getElementById('cartFooter');if(!body) return;
+  if(cart.length===0){body.innerHTML='<div class="cart-empty"><div class="cart-empty-icon">🛒</div><p style="font-weight:600;margin-bottom:0.4rem;">Your cart is empty</p><p style="font-size:0.82rem;">Add products to get started</p></div>';if(footer) footer.style.display='none';return;}
+  body.innerHTML=cart.map(item=>`<div class="cart-item"><div class="cart-item-img"><img src="${item.img}" alt="${item.name}" onerror="this.style.display='none'"></div><div class="cart-item-info"><div class="cart-item-name">${item.name}</div><div class="cart-item-price">₹${(item.price*item.qty).toLocaleString('en-IN')}</div></div><div class="cart-item-qty"><button class="qty-btn" onclick="updateCartQty('${item.name}',-1)">−</button><span class="qty-num">${item.qty}</span><button class="qty-btn" onclick="updateCartQty('${item.name}',1)">+</button></div><button class="cart-item-remove" onclick="removeFromCart('${item.name}')">✕</button></div>`).join('');
+  var subtotal=cart.reduce((s,i)=>s+(i.price*i.qty),0),tax=Math.round(subtotal*0.18),total=subtotal+tax;
+  var cs=document.getElementById('cartSubtotal'),ct=document.getElementById('cartTax'),cto=document.getElementById('cartTotal');
+  if(cs) cs.textContent='₹'+subtotal.toLocaleString('en-IN');if(ct) ct.textContent='₹'+tax.toLocaleString('en-IN');if(cto) cto.textContent='₹'+total.toLocaleString('en-IN');
+  if(footer) footer.style.display='block';
+}
+function openCart(){renderCartBody();var m=document.getElementById('cartModal');if(m) m.classList.add('active');document.body.style.overflow='hidden';}
+function closeCart(){var m=document.getElementById('cartModal');if(m) m.classList.remove('active');document.body.style.overflow='';}
+function handleCartOverlayClick(e){if(e.target===document.getElementById('cartModal')) closeCart();}
+function cartCheckout(){if(!isLoggedIn){closeCart();showAuthModal();return;}if(cart.length===0){showToast('Empty Cart','Add items to cart first!','⚠️');return;}closeCart();selectModel(cart[0].name);}
+
+// PRODUCT DATA
+const productData={iphone:[{name:'iPhone 16 Pro Max',price:'₹1,59,900',badge:'Latest',badgeClass:'badge-latest',img:'iphone-16-pro-max.png',bg:'',desc:'The most powerful iPhone ever. A18 Pro chip, 48MP Fusion camera, ProMotion OLED.',specs:[['Chip','A18 Pro'],['Display','6.9" OLED'],['Camera','48MP Triple'],['Battery','33 hrs']],colors:['#1d1d1f','#e5e7eb','#d4c5a9','#3d5a80']},{name:'iPhone 16 Pro',price:'₹1,34,900',badge:'New',badgeClass:'badge-new',img:'iphone-pro.png',bg:'',desc:'Pro-grade performance. A18 Pro chip, 4K 120fps Dolby Vision.',specs:[['Chip','A18 Pro'],['Display','6.3" OLED'],['Camera','48MP Triple'],['Battery','27 hrs']],colors:['#1d1d1f','#e5e7eb','#d4c5a9','#3d5a80']},{name:'iPhone 16',price:'₹89,900',badge:'New',badgeClass:'badge-new',img:'iphone-16.png',bg:'',desc:'Powered by A18 chip. New Camera Control and Action button.',specs:[['Chip','A18'],['Display','6.1" OLED'],['Camera','48MP Fusion'],['Battery','22 hrs']],colors:['#1d1d1f','#fff','#e8d5c4','#3d6b5e','#e8c4d4']},{name:'iPhone 15 Pro',price:'₹1,19,900',badge:'Value',badgeClass:'badge-value',img:'iphone-15-pro.png',bg:'',desc:'Titanium design, A17 Pro chip, USB 3, Action button.',specs:[['Chip','A17 Pro'],['Display','6.1" OLED'],['Camera','48MP Triple'],['Battery','23 hrs']],colors:['#1d1d1f','#8e8e93','#d4c5a9','#4a6fa5']},{name:'iPhone 14',price:'₹69,900',badge:'Value',badgeClass:'badge-value',img:'iphone-14.png',bg:'',desc:'A15 Bionic with Emergency SOS via satellite and Crash Detection.',specs:[['Chip','A15 Bionic'],['Display','6.1" OLED'],['Camera','12MP Dual'],['Battery','20 hrs']],colors:['#1d1d1f','#fff','#b4d0e7','#f4c8bd']},{name:'iPhone 13',price:'₹59,900',badge:'Value',badgeClass:'badge-value',img:'iphone-13.png',bg:'',desc:'Advanced dual-camera with Cinematic mode. A15 Bionic chip.',specs:[['Chip','A15 Bionic'],['Display','6.1" OLED'],['Camera','12MP Dual'],['Battery','19 hrs']],colors:['#1d1d1f','#fff','#aec6cf','#c6d8af']},{name:'iPhone SE 3rd Gen',price:'₹49,900',badge:'Value',badgeClass:'badge-value',img:'iphone-se.png',bg:'',desc:'Most affordable iPhone with A15 Bionic and Touch ID.',specs:[['Chip','A15 Bionic'],['Display','4.7" Retina HD'],['Camera','12MP Single'],['Battery','15 hrs']],colors:['#1d1d1f','#fff','#e8d5c4']}],mac:[{name:'MacBook Pro M4',price:'₹1,99,900',badge:'Latest',badgeClass:'badge-latest',img:'macbook-pro.png',bg:'',desc:'Supercharged by M4 Pro. Up to 24 hrs battery.',specs:[['Chip','Apple M4 Pro'],['Display','14" Retina XDR'],['RAM','24GB'],['Battery','24 hrs']],colors:['#1d1d1f','#e2d9c9']},{name:'MacBook Air M3',price:'₹1,14,900',badge:'New',badgeClass:'badge-new',img:'macbook-air.png',bg:'',desc:'Thin, light, M3 chip, 18-hour battery.',specs:[['Chip','Apple M3'],['Display','13" Liquid Retina'],['RAM','8/16GB'],['Battery','18 hrs']],colors:['#1d1d1f','#e2d9c9','#b4c0d8','#c8d8c8']},{name:'iMac M4',price:'₹1,49,900',badge:'New',badgeClass:'badge-new',img:'imac.png',bg:'',desc:'All-in-one with M4, 24" 4.5K Retina, 11mm thin.',specs:[['Chip','Apple M4'],['Display','24" 4.5K Retina'],['RAM','16/32GB'],['Storage','256GB-2TB']],colors:['#6eb5ff','#f695c8','#f5c06e','#7ed9a0','#1d1d1f']},{name:'Mac Mini M4',price:'₹59,900',badge:'Value',badgeClass:'badge-value',img:'mac-mini.png',bg:'',desc:'Most affordable Mac with M4 chip.',specs:[['Chip','Apple M4'],['RAM','16/32GB'],['Storage','256GB-2TB'],['Ports','Thunderbolt 4 x3']],colors:['#1d1d1f']},{name:'Mac Studio M4 Max',price:'₹2,29,900',badge:'Pro',badgeClass:'badge-pro',img:'mac-studio.png',bg:'',desc:'M4 Max, up to 128GB unified memory.',specs:[['Chip','Apple M4 Max'],['RAM','Up to 128GB'],['Storage','Up to 8TB'],['Ports','Thunderbolt 5 x6']],colors:['#1d1d1f']},{name:'Mac Pro M4 Ultra',price:'₹7,99,900',badge:'Pro',badgeClass:'badge-pro',img:'mac-pro.png',bg:'',desc:'Most powerful Mac. M4 Ultra, 192GB memory.',specs:[['Chip','Apple M4 Ultra'],['RAM','Up to 192GB'],['Storage','Up to 16TB'],['PCIe','7 expansion slots']],colors:['#1d1d1f']}],ipad:[{name:'iPad Pro M4',price:'₹1,09,900',badge:'Latest',badgeClass:'badge-latest',img:'ipad-pro.png',bg:'',desc:'5.1mm thin. Tandem OLED Ultra Retina XDR, M4 chip.',specs:[['Chip','Apple M4'],['Display','11" Ultra Retina XDR'],['Storage','256GB-2TB'],['Battery','10 hrs']],colors:['#1d1d1f','#e5e7eb']},{name:'iPad Air M2',price:'₹69,900',badge:'New',badgeClass:'badge-new',img:'ipad-air.png',bg:'',desc:'M2 chip, available in 11" and 13" sizes.',specs:[['Chip','Apple M2'],['Display','11" Liquid Retina'],['Storage','128GB-1TB'],['Battery','10 hrs']],colors:['#6eb5ff','#b4c0d8','#e8c4d4','#c8d8c8']},{name:'iPad mini 7th Gen',price:'₹54,900',badge:'Value',badgeClass:'badge-value',img:'ipad-mini.png',bg:'',desc:'A17 Pro chip. 8.3" Liquid Retina. Most portable iPad.',specs:[['Chip','A17 Pro'],['Display','8.3" Liquid Retina'],['Storage','128GB-512GB'],['Battery','10 hrs']],colors:['#6eb5ff','#b4c0d8','#e8c4d4','#c8d8c8']},{name:'iPad 10th Gen',price:'₹39,900',badge:'Value',badgeClass:'badge-value',img:'ipad-10th.png',bg:'',desc:'USB-C, A14 Bionic, 10.9" Liquid Retina.',specs:[['Chip','A14 Bionic'],['Display','10.9" Liquid Retina'],['Storage','64GB-256GB'],['Battery','10 hrs']],colors:['#f5c06e','#c8d8c8','#6eb5ff','#f695c8']}],audio:[{name:'AirPods Pro 2',price:'₹24,900',badge:'Latest',badgeClass:'badge-latest',img:'airpods-pro.png',bg:'',desc:'ANC, Transparency, Adaptive Audio. H2 chip.',specs:[['Chip','H2'],['ANC','Adaptive'],['Battery','6+30 hrs'],['Water','IP54']],colors:['#fff']},{name:'AirPods Max',price:'₹59,900',badge:'New',badgeClass:'badge-new',img:'airpods-max.png',bg:'',desc:'Over-ear. H1 chip, industry-leading ANC, Spatial Audio.',specs:[['Chip','H1 x2'],['ANC','Yes'],['Battery','20 hrs'],['Driver','40mm']],colors:['#1d1d1f','#e2e8f0','#fce7f3','#dcfce7','#dbeafe']},{name:'AirPods 4',price:'₹14,900',badge:'Value',badgeClass:'badge-value',img:'airpods-4.png',bg:'',desc:'H2 chip, Personalized Spatial Audio.',specs:[['Chip','H2'],['ANC','Optional'],['Battery','5+30 hrs'],['Water','IPX4']],colors:['#fff']},{name:'HomePod 2nd Gen',price:'₹32,900',badge:'New',badgeClass:'badge-new',img:'homepod-full.png',bg:'',desc:'S9 chip, room-sensing, Spatial Audio, Matter.',specs:[['Chip','S9'],['Woofer','4" high-excursion'],['Tweeters','5 beam-forming'],['Smart Home','Matter']],colors:['#fff','#1d1d1f']},{name:'HomePod mini',price:'₹10,900',badge:'Value',badgeClass:'badge-value',img:'homepod.png',bg:'',desc:'Compact 360 degree audio, S5 chip, Thread.',specs:[['Chip','S5'],['Driver','Full-range'],['Siri','Always-on'],['Smart Home','Thread']],colors:['#fff','#1d1d1f','#f5c06e']}],watch:[{name:'Watch Ultra 2',price:'₹89,900',badge:'Latest',badgeClass:'badge-latest',img:'watch-ultra.png',bg:'',desc:'49mm Titanium. Dual-frequency GPS, 60hr battery, 100m WR.',specs:[['Case','49mm Titanium'],['GPS','L1+L5 Dual'],['Battery','60 hrs'],['Water','100m']],colors:['#1d1d1f','#e5e7eb','#f59e0b']},{name:'Watch Series 10',price:'₹46,900',badge:'New',badgeClass:'badge-new',img:'apple-watch.png',bg:'',desc:'Thinnest ever. Largest display, fastest charging.',specs:[['Case','42/46mm'],['Display','Largest ever'],['Battery','18 hrs'],['New','Sleep Apnea']],colors:['#1d1d1f','#e5e7eb','#d4c5a9','#6eb5ff']},{name:'Watch SE 2nd Gen',price:'₹29,900',badge:'Value',badgeClass:'badge-value',img:'apple-watch-se.png',bg:'',desc:'S8 chip, Crash Detection, Emergency SOS, 50m WR.',specs:[['Case','40/44mm'],['Chip','S8'],['Battery','18 hrs'],['Water','50m']],colors:['#1d1d1f','#e5e7eb','#d4c5a9']}],vision:[{name:'Apple Vision Pro',price:'₹3,49,900',badge:'New',badgeClass:'badge-new',img:'vision-pro.png',bg:'',desc:'Welcome to the era of spatial computing.',specs:[['Chip','M2 + R1'],['Display','4K Micro-OLED/eye'],['Storage','256GB-1TB'],['Battery','2.5 hrs']],colors:['#e5e7eb','#8e8e93','#d4c5a9']},{name:'Vision Pro 2',price:'₹2,99,900',badge:'Latest',badgeClass:'badge-latest',img:'vision-pro-2.png',bg:'',desc:'Next-gen spatial computing with M4 chip.',specs:[['Chip','M4 + R2'],['Display','8K Micro-OLED/eye'],['Storage','256GB-2TB'],['Battery','3 hrs']],colors:['#e5e7eb','#8e8e93','#d4c5a9']},{name:'Vision Air',price:'₹1,99,900',badge:'New',badgeClass:'badge-new',img:'vision-air.png',bg:'',desc:'Lightweight spatial computer in slim aluminium frame.',specs:[['Chip','M3 + R1'],['Display','4K Micro-OLED/eye'],['Weight','200g'],['Battery','2 hrs']],colors:['#e5e7eb','#8e8e93','#f5f5f7']},{name:'Vision Pro Travel Kit',price:'₹29,900',badge:'Value',badgeClass:'badge-value',img:'vision-accessories.png',bg:'',desc:'Premium carry case, extra battery pack, cleaning kit.',specs:[['Includes','Hard case'],['Battery','Extra pack'],['Straps','3 variants'],['Compatible','Vision Pro / 2']],colors:['#1d1d1f']}],acc:[{name:'Apple Pencil Pro',price:'₹14,900',badge:'New',badgeClass:'badge-new',img:'apple-pencil.png',bg:'',desc:'Squeeze, hover, barrel roll. MagSafe charging.',specs:[['Compatible','iPad Pro M4, Air M2'],['Features','Squeeze+Hover'],['Latency','Sub-pixel'],['Charge','MagSafe']],colors:['#fff']},{name:'Magic Keyboard',price:'₹10,900',badge:'New',badgeClass:'badge-new',img:'magic-keyboard.png',bg:'',desc:'Touch ID, USB-C charging, scissor-switch.',specs:[['Layout','Full-size'],['Touch ID','Yes'],['Charge','USB-C'],['Battery','~1 month']],colors:['#fff','#1d1d1f']},{name:'AirTag (4 Pack)',price:'₹10,900',badge:'Value',badgeClass:'badge-value',img:'airtag.png',bg:'',desc:'U1 + NFC, Precision Finding, IPX67.',specs:[['Chip','U1 + NFC'],['Range','Precision Finding'],['Battery','CR2032 1yr'],['Water','IPX67']],colors:['#fff']},{name:'MagSafe Charger',price:'₹4,900',badge:'New',badgeClass:'badge-new',img:'magsafe.png',bg:'',desc:'Up to 25W fast wireless charging for iPhone 16.',specs:[['Power','Up to 25W'],['Cable','1m / 2m'],['Compatible','iPhone 12+'],['System','MagSafe']],colors:['#fff']},{name:'Studio Display',price:'₹1,79,900',badge:'New',badgeClass:'badge-new',img:'studio-display.png',bg:'',desc:'27" 5K Retina, A13 Bionic, 600 nits, Center Stage.',specs:[['Size','27" 5K Retina'],['Brightness','600 nits'],['Chip','A13 Bionic'],['Camera','12MP Ultra Wide']],colors:['#1d1d1f']}]};
+
+var EYE_SVG='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+var BAG_SVG='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>';
+var CART_SVG='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>';
+
+function renderGrid(gridId,items){var grid=document.getElementById(gridId);if(!grid) return;grid.innerHTML='';items.forEach(function(p,i){var card=document.createElement('div');card.className='product-card';card.onclick=function(){toggleDetail(gridId,gridId+'-'+i,this);};card.innerHTML='<span class="badge '+p.badgeClass+'">'+p.badge+'</span><div class="product-img-wrap" style="'+(p.bg?'background:'+p.bg:'')+'"><img src="'+p.img+'" alt="'+p.name+'"></div><div class="product-info"><h3>'+p.name+'</h3><div class="product-price">'+p.price+'</div><div class="product-actions"><button class="btn-view" onclick="event.stopPropagation();viewSpecs(\''+p.name+'\')">'+EYE_SVG+' Specs</button><button class="btn-cart" id="cartbtn-'+gridId+'-'+i+'" onclick="event.stopPropagation();addToCartBtn(\''+p.name+'\',\''+p.img+'\',\''+gridId+'-'+i+'\')">'+CART_SVG+' Cart</button><button class="btn-buy" onclick="event.stopPropagation();orderProduct(\''+p.name+'\')">'+BAG_SVG+' Buy</button></div></div>';var panel=document.createElement('div');panel.className='product-detail-panel';panel.id=gridId+'-'+i+'-panel';panel.dataset.product=JSON.stringify(p);grid.appendChild(card);grid.appendChild(panel);});}
+function addToCartBtn(name,img,key){addToCart(name,img);var btn=document.getElementById('cartbtn-'+key);if(btn){btn.classList.add('added');btn.innerHTML=CART_SVG+' Added!';setTimeout(()=>{btn.classList.remove('added');btn.innerHTML=CART_SVG+' Cart';},2000);}}
+
+renderGrid('grid-iphone',productData.iphone);renderGrid('grid-mac',productData.mac);renderGrid('grid-ipad',productData.ipad);renderGrid('grid-audio',productData.audio);renderGrid('grid-watch',productData.watch);renderGrid('grid-vision',productData.vision);renderGrid('grid-acc',productData.acc);
+
+function toggleCategory(catId){var allContents=document.querySelectorAll('.inv-category-content'),allArrows=document.querySelectorAll('.inv-category-arrow'),currentContent=document.getElementById(catId),currentArrow=document.getElementById(catId+'-arrow');if(!currentContent||!currentArrow) return;var isOpen=currentContent.classList.contains('show');allContents.forEach(el=>el.classList.remove('show'));allArrows.forEach(el=>el.classList.remove('rotate'));if(!isOpen){currentContent.classList.add('show');currentArrow.classList.add('rotate');}}
+function closePanel(panelId){var panel=document.getElementById(panelId);if(panel){panel.classList.remove('show');panel.innerHTML='';}}
+function toggleDetail(gridId,panelKey,card){var panelId=panelKey+'-panel',panel=document.getElementById(panelId);if(!panel) return;var isOpen=panel.classList.contains('show');if(isOpen){panel.classList.remove('show');panel.innerHTML='';card.classList.remove('expanded');return;}var p={};if(panel.dataset.product){try{p=JSON.parse(panel.dataset.product);}catch(e){}}if(!p.name) return;var bgMap={'badge-new':'#2563eb','badge-latest':'#7c3aed','badge-popular':'#111827','badge-value':'#16a34a','badge-pro':'#ea580c'},badgeBg=bgMap[p.badgeClass]||'#2563eb',specsHtml=(p.specs||[]).map(s=>`<div class="spec-item"><div class="spec-label">${s[0]}</div><div class="spec-value">${s[1]}</div></div>`).join(''),colorsHtml=(p.colors||[]).map((c,ci)=>`<div class="color-dot ${ci===0?'active':''}" style="background:${c}" onclick="pickColor(this)"></div>`).join('');panel.innerHTML='<div class="panel-img-side" style="'+(p.bg?'background:'+p.bg:'')+'"><img src="'+p.img+'" alt="'+p.name+'"></div><div class="panel-info-side"><span class="panel-badge" style="background:'+badgeBg+'">'+p.badge+'</span><div class="panel-name">'+p.name+'</div><div class="panel-price">'+p.price+'</div><div class="panel-desc">'+p.desc+'</div><div class="panel-specs">'+specsHtml+'</div>'+(p.colors&&p.colors.length>1?'<div class="panel-colors"><h4>Available Colours</h4><div class="color-dots">'+colorsHtml+'</div></div>':'')+'<div class="panel-btns"><button class="panel-btn-cart" onclick="addToCart(\''+p.name+'\',\''+p.img+'\');this.innerHTML=\'✓ Added to Cart\'">'+CART_SVG+' Add to Cart</button><button class="panel-btn-buy" onclick="orderProduct(\''+p.name+'\')">'+BAG_SVG+' Order Now — '+p.price+'</button><button class="panel-btn-close" onclick="closePanel(\''+panelId+'\');this.closest(\'.product-card\').classList.remove(\'expanded\')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div></div>';panel.classList.add('show');card.classList.add('expanded');setTimeout(()=>{panel.scrollIntoView({behavior:'smooth',block:'nearest'});},50);}
+function pickColor(dot){dot.closest('.color-dots').querySelectorAll('.color-dot').forEach(d=>d.classList.remove('active'));dot.classList.add('active');}
+
+var slides=document.querySelectorAll('.slide'),dotsWrap=document.getElementById('slideDots'),cur=0,timer;
+if(dotsWrap){slides.forEach((_,i)=>{var d=document.createElement('div');d.className='slide-dot'+(i===0?' active':'');d.onclick=()=>goTo(i);dotsWrap.appendChild(d);});}
+function goTo(n){slides[cur].classList.remove('active');dotsWrap.querySelectorAll('.slide-dot')[cur].classList.remove('active');cur=(n+slides.length)%slides.length;slides[cur].classList.add('active');dotsWrap.querySelectorAll('.slide-dot')[cur].classList.add('active');clearInterval(timer);timer=setInterval(()=>goTo(cur+1),3000);}
+function changeSlide(d){goTo(cur+d);}
+timer=setInterval(()=>goTo(cur+1),3000);
+
+document.querySelectorAll('.slide').forEach((slide,si)=>{var cats=(slide.dataset.cats||'').split('|'),container=document.getElementById('sc'+si);if(!container) return;cats.forEach(cat=>{var btn=document.createElement('button');btn.className='slide-cat-btn';var t=cat;if(cat.indexOf('Pro Max')>=0) t='Pro Max';else if(cat.indexOf('Pro')>=0) t='Pro';else if(cat.indexOf('Air')>=0) t='Air';else if(cat.indexOf('Mini')>=0||cat.indexOf('mini')>=0) t='Mini';else if(cat.indexOf('SE')>=0) t='SE';else t=cat.substring(0,4);btn.textContent=t;btn.title=cat;btn.onclick=e=>{e.preventDefault();orderProduct(cat);};container.appendChild(btn);});});
+
+function observeFadeUps(){var obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting) e.target.classList.add('visible');});},{threshold:0.08});document.querySelectorAll('.fade-up:not(.visible)').forEach(el=>obs.observe(el));}
+observeFadeUps();
+
+var mobileBtn=document.getElementById('mobileMenuBtn'),mobileOverlay=document.getElementById('mobileMenuOverlay');
+if(mobileBtn){mobileBtn.addEventListener('click',function(){mobileOverlay.classList.toggle('active');var spans=this.querySelectorAll('span');if(mobileOverlay.classList.contains('active')){spans[0].style.transform='rotate(45deg) translate(5px, 5px)';spans[1].style.opacity='0';spans[2].style.transform='rotate(-45deg) translate(7px, -6px)';}else{spans[0].style.transform='none';spans[1].style.opacity='1';spans[2].style.transform='none';}});}
+function closeMobileMenu(){if(!mobileOverlay) return;mobileOverlay.classList.remove('active');var spans=mobileBtn.querySelectorAll('span');spans[0].style.transform='none';spans[1].style.opacity='1';spans[2].style.transform='none';}
+document.addEventListener('click',function(event){if(mobileBtn&&mobileOverlay&&!mobileBtn.contains(event.target)&&!mobileOverlay.contains(event.target)) closeMobileMenu();});
+
+const featuredProducts=[{name:"iPhone 16 Pro Max",price:"₹1,59,900",badge:"New",badgeClass:"badge-new",img:"iphone-16-pro-max.png",desc:"The most powerful iPhone ever. A18 Pro chip.",specs:[['Chip','A18 Pro'],['Display','6.9" OLED'],['Camera','48MP Triple'],['Battery','33 hrs']],colors:['#1d1d1f','#e5e7eb','#d4c5a9','#3d5a80']},{name:"MacBook Pro M4",price:"₹1,99,900",badge:"Popular",badgeClass:"badge-popular",img:"macbook-pro.png",desc:"Supercharged by M4 Pro. Incredible performance with up to 24 hrs battery life.",specs:[['Chip','M4 Pro'],['Display','14" Retina XDR'],['RAM','24GB'],['Battery','24 hrs']],colors:['#1d1d1f','#e2d9c9']},{name:"iPad Pro M4",price:"₹1,09,900",badge:"Hot",badgeClass:"badge-hot",img:"ipad-pro.png",desc:"Impossibly thin at 5.1mm. Tandem OLED Ultra Retina XDR and M4 chip.",specs:[['Chip','Apple M4'],['Display','11" OLED XDR'],['Storage','256GB–2TB'],['Battery','10 hrs']],colors:['#1d1d1f','#e5e7eb']},{name:"Apple Vision Pro",price:"₹3,49,900",badge:"New",badgeClass:"badge-new",img:"vision-pro.png",desc:"Welcome to the era of spatial computing.",specs:[['Chip','M2 + R1'],['Display','4K Micro-OLED/eye'],['Storage','256GB–1TB'],['Battery','2.5 hrs']],colors:['#1d1d1f','#8e8e93']}];
+
+function renderFeaturedGrid(){var featuredGrid=document.getElementById('featuredGrid');if(!featuredGrid) return;featuredGrid.innerHTML='';featuredProducts.forEach((p,index)=>{var card=document.createElement('div');card.className='product-card fade-up fade-up-delay-'+(index+1);card.onclick=function(){toggleDetail('featuredGrid','feat-'+index,this);};card.innerHTML='<span class="badge '+p.badgeClass+'">'+p.badge+'</span><div class="product-img-wrap"><img src="'+p.img+'" alt="'+p.name+'"></div><div class="product-info"><h3>'+p.name+'</h3><div class="product-price">'+p.price+'</div><div class="product-actions"><button class="btn-view" onclick="event.stopPropagation();viewSpecs(\''+p.name+'\')">'+EYE_SVG+' Specs</button><button class="btn-cart" id="cartbtn-feat-'+index+'" onclick="event.stopPropagation();addToCartBtn(\''+p.name+'\',\''+p.img+'\',\'feat-'+index+'\')">'+CART_SVG+' Cart</button><button class="btn-buy" onclick="event.stopPropagation();orderProduct(\''+p.name+'\')">'+BAG_SVG+' Buy</button></div></div>';featuredGrid.appendChild(card);var panel=document.createElement('div');panel.className='product-detail-panel';panel.id='feat-'+index+'-panel';panel.dataset.product=JSON.stringify(p);featuredGrid.appendChild(panel);});observeFadeUps();}
+
+document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}'}));
+
+document.addEventListener('DOMContentLoaded',function(){
+  checkLoginStatus();updateAmount();renderFeaturedGrid();updateMobileProfile();updateCartUI();
+  var codRadio=document.getElementById('cod');if(codRadio) codRadio.checked=true;
+  togglePaymentDetails();
+  document.querySelectorAll('input[name="payment"]').forEach(r=>r.addEventListener('change',togglePaymentDetails));
+});
+</script>
+
+<!-- ===== WELCOME LOGIN POPUP ===== -->
+<div id="wpOverlay" style="display:none;position:fixed;inset:0;z-index:490;background:transparent;" onclick="closeWelcomePopup()"></div>
+
+<div id="welcomePopup" style="display:none;position:fixed;bottom:28px;right:28px;width:292px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.22);z-index:500;transform:translateX(340px);opacity:0;transition:transform 0.55s cubic-bezier(0.34,1.56,0.64,1),opacity 0.4s ease;">
+
+  <!-- Header -->
+  <div style="background:linear-gradient(135deg,#2563eb,#1d4ed8);padding:18px 18px 15px;text-align:center;position:relative;overflow:hidden;">
+    <div style="position:absolute;top:-22px;left:-22px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,0.08);pointer-events:none;"></div>
+    <div style="position:absolute;bottom:-18px;right:-18px;width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,0.06);pointer-events:none;"></div>
+    <button onclick="closeWelcomePopup()" style="position:absolute;top:10px;right:10px;background:rgba(255,255,255,0.2);border:none;border-radius:50%;width:26px;height:26px;cursor:pointer;color:#fff;font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center;z-index:10;transition:background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.35)'" onmouseout="this.style.background='rgba(255,255,255,0.2)'">×</button>
+    <div style="font-size:30px;margin-bottom:7px;position:relative;z-index:1;">🍎</div>
+    <div style="color:#fff;font-family:'DM Sans',sans-serif;font-size:15.5px;font-weight:700;margin:0 0 4px;position:relative;z-index:1;">Welcome to iStore!</div>
+    <div style="color:rgba(255,255,255,0.82);font-family:'DM Sans',sans-serif;font-size:11.5px;margin:0;position:relative;z-index:1;">Sign in for exclusive deals & fast checkout</div>
+  </div>
+
+  <!-- Body -->
+  <div style="padding:14px 16px 17px;background:#fff;">
+
+    <!-- Perks list -->
+    <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:15px;">
+      <div style="display:flex;align-items:center;gap:9px;">
+        <div style="width:26px;height:26px;border-radius:50%;background:#dbeafe;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;">📦</div>
+        <span style="font-size:12.5px;color:#1f2937;font-family:'DM Sans',sans-serif;">Track your orders instantly</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:9px;">
+        <div style="width:26px;height:26px;border-radius:50%;background:#dbeafe;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;">💳</div>
+        <span style="font-size:12.5px;color:#1f2937;font-family:'DM Sans',sans-serif;">Saved addresses & faster checkout</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:9px;">
+        <div style="width:26px;height:26px;border-radius:50%;background:#dbeafe;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;">🎁</div>
+        <span style="font-size:12.5px;color:#1f2937;font-family:'DM Sans',sans-serif;">Exclusive member-only offers</span>
+      </div>
+    </div>
+
+    <!-- CTA button -->
+    <button
+      onclick="closeWelcomePopup();showAuthModal();"
+      style="width:100%;background:#2563eb;color:#fff;border:none;padding:10.5px;border-radius:100px;font-size:13.5px;font-weight:700;cursor:pointer;margin-bottom:8px;font-family:'DM Sans',sans-serif;transition:all 0.2s;letter-spacing:0.2px;"
+      onmouseover="this.style.background='#1d4ed8';this.style.transform='scale(1.02)'"
+      onmouseout="this.style.background='#2563eb';this.style.transform='scale(1)'">
+      Sign In / Create Account →
+    </button>
+
+    <!-- Skip -->
+    <button onclick="closeWelcomePopup()" style="width:100%;background:none;border:none;color:#9ca3af;font-size:11.5px;cursor:pointer;font-family:'DM Sans',sans-serif;padding:3px;transition:color 0.2s;" onmouseover="this.style.color='#6b7280'" onmouseout="this.style.color='#9ca3af'">Maybe later</button>
+  </div>
+</div>
+
+<script>
+// ===== WELCOME POPUP LOGIC =====
+var wpAutoCloseTimer = null;
+
+function closeWelcomePopup(){
+  var p = document.getElementById('welcomePopup');
+  var o = document.getElementById('wpOverlay');
+  if(p){
+    p.style.opacity = '0';
+    p.style.transform = 'translateX(340px)';
+    setTimeout(function(){ p.style.display = 'none'; }, 420);
+  }
+  if(o) o.style.display = 'none';
+  if(wpAutoCloseTimer){ clearTimeout(wpAutoCloseTimer); wpAutoCloseTimer = null; }
+  sessionStorage.setItem('wpClosed','1');
+}
+
+function showWelcomePopup(){
+  // Already logged in ஆ? → காட்டாது
+  if(localStorage.getItem('iStoreLoggedIn') === 'true') return;
+  // Same session-ல already closed-ஆ? → காட்டாது
+  if(sessionStorage.getItem('wpClosed') === '1') return;
+
+  var p = document.getElementById('welcomePopup');
+  var o = document.getElementById('wpOverlay');
+  if(!p) return;
+
+  // Show
+  p.style.display = 'block';
+  if(o) o.style.display = 'block';
+
+  // Animate in (small delay for display:block to apply)
+  setTimeout(function(){
+    p.style.transform = 'translateX(0)';
+    p.style.opacity = '1';
+
+    // Auto close after 6 seconds
+    wpAutoCloseTimer = setTimeout(function(){
+      if(sessionStorage.getItem('wpClosed') !== '1') closeWelcomePopup();
+    }, 6100);
+  }, 80);
+}
+
+// Site load-ல 2 seconds-ல show பண்ணும்
+setTimeout(showWelcomePopup, 2000);
+
+// Login success ஆனப்போது popup hide பண்ண — existing setLoggedInUI-ஐ wrap பண்றோம்
+var _origSetLoggedInUI = typeof setLoggedInUI === 'function' ? setLoggedInUI : null;
+if(_origSetLoggedInUI){
+  setLoggedInUI = function(email, name){
+    _origSetLoggedInUI(email, name);
+    closeWelcomePopup();
+  };
+}
+</script>
+</body>
+</html>
